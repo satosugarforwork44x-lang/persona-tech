@@ -4,6 +4,15 @@ Does the persona's tasks the way this persona would: finds the tool from the hom
 types its own values (German users type a decimal comma) or uses the example when it has
 no data, calculates and reads the result. Returns language-neutral keys such as
 "[result] [value-ok]" so expectations work in every language.
+
+Markers (read from the result view only, by selector, never from the whole page):
+  [result] / [error]  the result element and its kind (#result data-k)
+  [value-ok]          the shown value matches the formula within 1e-3
+  [source]            a source note sits with the result (.src badge, K13)
+  [formula]           the equation itself is shown with the result (not only on the help page)
+The demo shows a source badge but not the equation next to the result, so [formula] is
+absent on purpose: an expectation that needs it fails, and a person decides whether the
+product or the expectation is wrong (references/pitfalls.md).
 """
 LOCALE = {"ja": "ja-JP", "en": "en-US", "de": "de-DE"}
 OWN = {"L": "250", "F": "40.5", "E": "70", "I": "12000"}       # someone's own beam (synthetic)
@@ -42,5 +51,10 @@ async def run(page, persona, base):
         got = await el.get_attribute("data-v")
         if got and abs(float(got) - expected(vals)) < 1e-3:
             keys.append("[value-ok]")
+        view = await page.query_selector("#view")
+        if view and await view.query_selector(".src"):
+            keys.append("[source]")
+        if view and "δ =" in (await view.inner_text()):
+            keys.append("[formula]")
     issue = None if "[value-ok]" in keys else ("K18" if persona.get("context", {}).get("lang") == "de" and persona.get("has_data") else None)
     return {"text": " ".join(keys), "steps": steps, "issue": issue}

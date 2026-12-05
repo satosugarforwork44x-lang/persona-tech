@@ -29,6 +29,9 @@ It follows the same shape as its sister skill [persona-validation](https://githu
 
 ## Usage
 
+To build roles from user research, make design personas with [persona-builder](https://github.com/satosugarforwork44x-lang/persona-builder) first and export them with `export_spec.py --target tech`. Each goal arrives with a check marker that your adapter must be able to read from the screen ("Adapter markers" in `references/persona_schema.md`).
+
+
 As a skill: add this repository folder to Claude as a skill (`SKILL.md` is the entry point).
 
 Scripts only:
