@@ -10,7 +10,9 @@ personas never reshuffles the others (see references/pitfalls.md).
 A persona here is a test fixture: role, weight, expertise, tool familiarity, work stage,
 motive, language and work context, the tasks it tries and what must happen
 (references/persona_schema.md). With --roster, roles that name a roster id ("roster": "P001")
-take their titles in ja / en / de, weight, stage and motive from the roster.
+take their titles in ja / en / de, weight, stage, motive, stance, likely issues and the
+archetype's own context from the roster. scripts/profile_app.py writes such a spec from an
+app profile.
 """
 from __future__ import annotations
 
@@ -21,7 +23,8 @@ import random
 from pathlib import Path
 from typing import Any
 
-DEVICE_WIDTH = {"desktop": 1440, "laptop": 1366, "phone": 390}   # assumption
+DEVICE_WIDTH = {"desktop": 1440, "laptop": 1366, "tablet": 1024, "phone": 390}   # assumption
+PASS = ("hearing", "vision", "network", "browser")   # context facts copied as they are (from roster "context")
 L2_FACTOR = {"speed": 0.6, "read_share": 0.8}                    # assumption (references/language.md)
 MT_FACTOR = {"speed": 0.5, "read_share": 0.7}                    # assumption
 READING = {  # references/assumptions.md
@@ -76,6 +79,7 @@ def make_context(rng: random.Random, ctx: dict, reading: dict, familiarity: floa
         "width": ctx.get("width", {}).get(device, DEVICE_WIDTH[device]),
         "input": pick(rng, ctx.get("input", {"mouse": 0.9, "keyboard": 0.04, "screen_reader": 0.02, "zoom200": 0.04})),
         "patience_s": round(patience), "speed": round(speed), "speed_unit": r["unit"], "read_share": round(min(0.95, share), 2),
+        **{k: ctx[k] for k in PASS if k in ctx},
     }
 
 
@@ -86,10 +90,14 @@ def roster_defaults(role: dict, roster: dict) -> dict:
     base = next((p for p in roster.get("personas", []) if p["id"] == rid), None)
     if base is None:
         raise SystemExit(f"roster id {rid} not found")
-    merged = {"title": base["title"], "weight": base["weight"], "stage": base["stage"],
+    merged = {"title": base["title"], "weight": base["weight"], "stage": base["stage"], "group": base.get("group"),
+              "stance": base.get("stance"), "likely_issues": base.get("likely_issues"),
               "motive": {base["motive"]: 1.0} if base.get("motive") else None,
               "expertise": {base["expertise"]: 1.0} if base.get("expertise") in EXPERTISE_FAMILIARITY else None}
-    return {**{k: v for k, v in merged.items() if v is not None}, **role}
+    out = {**{k: v for k, v in merged.items() if v is not None}, **role}
+    # the archetype's own context (one-handed, offline PC, reads in German ...) wins over the role's general mix
+    out["context"] = {**role.get("context", {}), **base.get("context", {})}
+    return out
 
 
 def build(spec: dict, roster: dict) -> dict:
@@ -111,7 +119,8 @@ def build(spec: dict, roster: dict) -> dict:
             p = {
                 "id": pid, "kind": "task", "role": role["role"],
                 "title": title if isinstance(title, dict) else {"en": title},
-                "weight": role.get("weight", 2), "group": role.get("group"),
+                "weight": role.get("weight", 2), "group": role.get("group"), "roster": role.get("roster"),
+                "stance": role.get("stance", "target"), "likely_issues": list(role.get("likely_issues", [])),
                 "expertise": exp, "tool_familiarity": fam,
                 "stage": role.get("stage", []), "motive": pick(rng, role.get("motive", {"achievement": 1.0})),
                 "has_data": rng.random() < role.get("has_data", 0.5),

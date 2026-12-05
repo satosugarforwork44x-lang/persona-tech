@@ -1,4 +1,7 @@
 {
- "K2": {"hit": true, "evidence": "demo keeps inputs only in memory; reload loses them (checked by hand)"},
- "K12": {"hit": true, "evidence": "export button is disabled; no export carries the formula or version (checked by hand)"}
+ "K2": {"hit": true, "evidence": "demo: values are lost on reload, no warning (static check)"},
+ "K12": {"hit": true, "evidence": "demo: export button is disabled, nothing can be passed on (static check)"},
+ "K21": {"hit": true, "evidence": "demo: no version or input record is kept with the result (static check)"},
+ "K24": {"hit": true, "evidence": "demo: no note on how results compare with a spreadsheet using the same formula (static check)"},
+ "K26": {"hit": false, "evidence": "demo: zero and negative values are refused with a message (checked by hand)"}
 }

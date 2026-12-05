@@ -8,11 +8,14 @@
 - Top 5–7 issues by score, each with its code.
 - Fixes to do first; which need approval (new features).
 
+### 0. Who was considered
+- App profile answers, number of archetypes selected of 188, groups left out and why (`SELECTION.md`).
+
 ### 1. Measured facts (layer 3)
 | Quantity | Count | Where |
 
 ### 2. Issues (score = sum of weights of affected personas)
-| Code | Issue | Personas | Score | Evidence |
+| Code | Issue | Personas | Score | Use | Risk | Evidence |
 
 ### 3. Fixes (estimates)
 | Fix | Change | Issues | Effort |

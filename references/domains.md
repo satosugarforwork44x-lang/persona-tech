@@ -1,6 +1,6 @@
 # Starter sets by product type
 
-Starting points, not answers. **Roles and shares are examples (assumptions)**: replace them with your own sources. Each set has a spec in `examples/presets/`.
+Starting points, not answers. **Roles and shares are examples (assumptions)**: replace them with your own sources. Each set has a spec in `examples/presets/`. Answer the app profile first (`app_profile.md`): it decides which roster groups apply; the presets below then give tasks and expectations for the product type.
 
 | Product type | Main layers | Most important edge personas | Issues to watch |
 |---|---|---|---|

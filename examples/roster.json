@@ -1,45 +1,252 @@
 {
- "note": "Generic roster of 100 archetypes for technical sites and apps. Weights, stages and likely issues are starting assumptions; adapt to your domain. Not based on real people.",
+ "note": "Generic roster of 188 archetypes for technical sites and apps. Use scripts/profile_app.py to pick the ones that fit your product (references/app_profile.md). Weights, stages, applicability rules and likely issues are starting assumptions; adapt them to your domain. Not based on real people.",
  "groups": {
   "A": {
    "ja": "設計",
    "en": "Design engineering",
-   "de": "Konstruktion"
+   "de": "Konstruktion",
+   "applies": [
+    {
+     "audience": "design"
+    }
+   ],
+   "stance": "target"
   },
   "B": {
    "ja": "解析・シミュレーション",
    "en": "Analysis and simulation",
-   "de": "Berechnung und Simulation"
+   "de": "Berechnung und Simulation",
+   "applies": [
+    {
+     "audience": "analysis"
+    }
+   ],
+   "stance": "target"
   },
   "C": {
    "ja": "試験・評価・品質",
    "en": "Test, evaluation and quality",
-   "de": "Versuch, Prüfung und Qualität"
+   "de": "Versuch, Prüfung und Qualität",
+   "applies": [
+    {
+     "audience": "test_quality"
+    }
+   ],
+   "stance": "target"
   },
   "D": {
    "ja": "材料・機構",
    "en": "Materials and mechanics",
-   "de": "Werkstoffe und Mechanik"
+   "de": "Werkstoffe und Mechanik",
+   "applies": [
+    {
+     "audience": "materials"
+    }
+   ],
+   "stance": "target"
   },
   "E": {
    "ja": "電気・ソフト・システム",
    "en": "Electrical, software and systems",
-   "de": "Elektrik, Software und Systeme"
+   "de": "Elektrik, Software und Systeme",
+   "applies": [
+    {
+     "audience": "electrical_software"
+    }
+   ],
+   "stance": "target"
   },
   "F": {
    "ja": "管理・企画・調達・営業",
    "en": "Management, planning, purchasing, sales",
-   "de": "Management, Planung, Einkauf, Vertrieb"
+   "de": "Management, Planung, Einkauf, Vertrieb",
+   "applies": [
+    {
+     "audience": "management"
+    }
+   ],
+   "stance": "target"
   },
   "G": {
    "ja": "UX・UI・アクセシビリティ・情報設計",
    "en": "UX, UI, accessibility, information design",
-   "de": "UX, UI, Barrierefreiheit, Informationsdesign"
+   "de": "UX, UI, Barrierefreiheit, Informationsdesign",
+   "applies": [
+    {
+     "audience": "ux_team"
+    },
+    {
+     "review": "ux"
+    }
+   ],
+   "stance": "reviewer"
   },
   "H": {
    "ja": "周辺（言葉・環境・立場）",
    "en": "Edge contexts (language, setting, position)",
-   "de": "Randkontexte (Sprache, Umgebung, Position)"
+   "de": "Randkontexte (Sprache, Umgebung, Position)",
+   "applies": [
+    {
+     "always": true
+    }
+   ],
+   "stance": "target"
+  },
+  "I": {
+   "ja": "中途・転職",
+   "en": "Mid-career hires",
+   "de": "Quereinsteiger und Wechsler",
+   "applies": [
+    {
+     "hiring": "mid_career"
+    }
+   ],
+   "stance": "target"
+  },
+  "J": {
+   "ja": "分野の専門家",
+   "en": "Domain experts",
+   "de": "Fachexperten",
+   "applies": [
+    {
+     "audience": "academia"
+    }
+   ],
+   "stance": "target"
+  },
+  "K": {
+   "ja": "学生",
+   "en": "Students",
+   "de": "Studierende",
+   "applies": [
+    {
+     "audience": "academia"
+    },
+    {
+     "hiring": "students"
+    }
+   ],
+   "stance": "target"
+  },
+  "L": {
+   "ja": "教授・研究者",
+   "en": "Professors and researchers",
+   "de": "Professoren und Forschende",
+   "applies": [
+    {
+     "audience": "academia"
+    }
+   ],
+   "stance": "target"
+  },
+  "M": {
+   "ja": "情報系（データ・計算基盤・運用）",
+   "en": "IT, data and compute",
+   "de": "IT, Daten und Rechenbetrieb",
+   "applies": [
+    {
+     "automation": true
+    }
+   ],
+   "stance": "target"
+  },
+  "N": {
+   "ja": "ガバナンス（セキュリティ・権限・記録）",
+   "en": "Governance (security, access, records)",
+   "de": "Governance (Sicherheit, Berechtigungen, Aufzeichnungen)",
+   "applies": [
+    {
+     "data": [
+      "internal",
+      "confidential",
+      "personal"
+     ]
+    },
+    {
+     "review": "governance"
+    }
+   ],
+   "stance": "reviewer"
+  },
+  "O": {
+   "ja": "法規・安全・知財",
+   "en": "Regulation, safety and IP",
+   "de": "Recht, Sicherheit und geistiges Eigentum",
+   "applies": [
+    {
+     "regulated": [
+      "functional_safety",
+      "chemicals",
+      "ip",
+      "export"
+     ]
+    }
+   ],
+   "stance": "reviewer"
+  },
+  "P": {
+   "ja": "製造・現場",
+   "en": "Manufacturing and shop floor",
+   "de": "Fertigung und Werkstatt",
+   "applies": [
+    {
+     "audience": "manufacturing"
+    },
+    {
+     "devices": "shopfloor"
+    }
+   ],
+   "stance": "target"
+  },
+  "Q": {
+   "ja": "客先・取引先",
+   "en": "Customers and suppliers",
+   "de": "Kunden und Lieferanten",
+   "applies": [
+    {
+     "outputs_external": true
+    },
+    {
+     "audience": [
+      "customers",
+      "suppliers"
+     ]
+    }
+   ],
+   "stance": "target"
+  },
+  "R": {
+   "ja": "働き方・体・環境",
+   "en": "Work situation, body and environment",
+   "de": "Arbeitssituation, Körper und Umgebung",
+   "applies": [
+    {
+     "always": true
+    }
+   ],
+   "stance": "target"
+  },
+  "S": {
+   "ja": "反応・抵抗（社会的ジレンマ）",
+   "en": "Reactions and resistance (social dilemmas)",
+   "de": "Reaktionen und Widerstand (soziale Dilemmata)",
+   "applies": [
+    {
+     "always": true
+    }
+   ],
+   "stance": "persuade"
+  },
+  "T": {
+   "ja": "誤用・不正",
+   "en": "Misuse and abuse",
+   "de": "Fehlgebrauch und Missbrauch",
+   "applies": [
+    {
+     "always": true
+    }
+   ],
+   "stance": "guard"
   }
  },
  "personas": [
@@ -65,7 +272,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P002",
@@ -89,7 +297,8 @@
     "K9",
     "K4"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P003",
@@ -112,7 +321,8 @@
     "K8",
     "K1"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P004",
@@ -133,9 +343,11 @@
    "likely_issues": [
     "K8",
     "K9",
-    "K10"
+    "K10",
+    "K24"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P005",
@@ -158,7 +370,8 @@
     "K13",
     "K4"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P006",
@@ -181,7 +394,8 @@
     "K6",
     "K7"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P007",
@@ -204,7 +418,8 @@
     "K5",
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P008",
@@ -227,7 +442,8 @@
     "K10",
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P009",
@@ -250,7 +466,8 @@
     "K1",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P010",
@@ -273,7 +490,8 @@
     "K5",
     "K2"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P011",
@@ -295,7 +513,8 @@
     "K2",
     "K7"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P012",
@@ -318,7 +537,8 @@
     "K6",
     "K4"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P013",
@@ -340,7 +560,8 @@
     "K9",
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P014",
@@ -363,7 +584,8 @@
     "K2",
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P015",
@@ -385,7 +607,8 @@
     "K13",
     "K12"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P016",
@@ -413,7 +636,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P017",
@@ -436,7 +660,8 @@
     "K7",
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P018",
@@ -460,7 +685,8 @@
     "K13",
     "K4"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P019",
@@ -482,7 +708,8 @@
     "K1",
     "K14"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P020",
@@ -503,7 +730,8 @@
    "likely_issues": [
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P021",
@@ -523,9 +751,11 @@
    "goal_ja": "手元の解析と照らす",
    "likely_issues": [
     "K13",
-    "K4"
+    "K4",
+    "K24"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P022",
@@ -547,7 +777,8 @@
     "K13",
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P023",
@@ -568,7 +799,8 @@
    "likely_issues": [
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P024",
@@ -590,7 +822,8 @@
     "K4",
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P025",
@@ -612,7 +845,8 @@
     "K8",
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P026",
@@ -635,7 +869,8 @@
     "K1",
     "K7"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P027",
@@ -656,7 +891,8 @@
    "likely_issues": [
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P028",
@@ -678,7 +914,8 @@
     "K5",
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P029",
@@ -701,7 +938,8 @@
     "K1",
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P030",
@@ -723,7 +961,8 @@
     "K14",
     "K2"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P031",
@@ -745,7 +984,8 @@
     "K12",
     "K2"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P032",
@@ -767,7 +1007,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P033",
@@ -789,7 +1030,8 @@
     "K1",
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P034",
@@ -811,7 +1053,8 @@
     "K9",
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P035",
@@ -833,7 +1076,8 @@
     "K13",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P036",
@@ -854,7 +1098,8 @@
    "likely_issues": [
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P037",
@@ -877,7 +1122,8 @@
     "K13",
     "K12"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P038",
@@ -899,7 +1145,8 @@
     "K12",
     "K2"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P039",
@@ -921,7 +1168,8 @@
     "K5",
     "K10"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P040",
@@ -943,7 +1191,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P041",
@@ -966,7 +1215,8 @@
     "K5",
     "K4"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P042",
@@ -987,7 +1237,8 @@
    "likely_issues": [
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P043",
@@ -1009,7 +1260,8 @@
     "K2",
     "K12"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P044",
@@ -1031,7 +1283,8 @@
     "K1",
     "K3"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P045",
@@ -1053,7 +1306,8 @@
     "K4",
     "K14"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P046",
@@ -1075,7 +1329,8 @@
     "K1",
     "K2"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P047",
@@ -1096,7 +1351,8 @@
    "likely_issues": [
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P048",
@@ -1118,7 +1374,8 @@
    "likely_issues": [
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P049",
@@ -1140,7 +1397,8 @@
     "K8",
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P050",
@@ -1161,7 +1419,8 @@
    "likely_issues": [
     "K13"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P051",
@@ -1183,7 +1442,8 @@
     "K13",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P052",
@@ -1205,7 +1465,8 @@
     "K10",
     "K1"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P053",
@@ -1226,7 +1487,8 @@
    "likely_issues": [
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P054",
@@ -1248,7 +1510,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P055",
@@ -1271,7 +1534,8 @@
     "K1",
     "K7"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P056",
@@ -1292,7 +1556,8 @@
    "likely_issues": [
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P057",
@@ -1314,7 +1579,8 @@
     "K1",
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P058",
@@ -1336,7 +1602,8 @@
    "likely_issues": [
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P059",
@@ -1357,7 +1624,8 @@
    "likely_issues": [
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P060",
@@ -1378,7 +1646,8 @@
    "likely_issues": [
     "K12"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P061",
@@ -1400,7 +1669,8 @@
     "K9",
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P062",
@@ -1421,7 +1691,8 @@
    "likely_issues": [
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P063",
@@ -1443,7 +1714,8 @@
     "K9",
     "K12"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P064",
@@ -1465,7 +1737,8 @@
     "K1",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P065",
@@ -1486,7 +1759,8 @@
    "likely_issues": [
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P066",
@@ -1508,7 +1782,8 @@
     "K1",
     "K2"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P067",
@@ -1534,7 +1809,8 @@
    "likely_issues": [
     "K3"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P068",
@@ -1561,7 +1837,8 @@
     "K8",
     "K11"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P069",
@@ -1582,7 +1859,8 @@
     "K3",
     "K11"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P070",
@@ -1602,7 +1880,8 @@
     "K5",
     "K6"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P071",
@@ -1622,7 +1901,8 @@
     "K6",
     "K7"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P072",
@@ -1643,7 +1923,8 @@
     "K14",
     "K11"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P073",
@@ -1663,7 +1944,8 @@
     "K8",
     "K6"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P074",
@@ -1684,7 +1966,8 @@
     "K7",
     "K8"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P075",
@@ -1704,7 +1987,8 @@
     "K7",
     "K9"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P076",
@@ -1722,9 +2006,11 @@
    "goal_ja": "拡大しても崩れないか見る",
    "likely_issues": [
     "K4",
-    "K12"
+    "K12",
+    "K23"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P077",
@@ -1744,7 +2030,8 @@
     "K4",
     "K15"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P078",
@@ -1761,9 +2048,11 @@
    "motive": "affiliation",
    "goal_ja": "色だけで分けていないか見る",
    "likely_issues": [
-    "K12"
+    "K12",
+    "K23"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P079",
@@ -1783,7 +2072,8 @@
     "K12",
     "K6"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P080",
@@ -1803,7 +2093,8 @@
     "K2",
     "K14"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P081",
@@ -1824,7 +2115,8 @@
     "K2",
     "K16"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P082",
@@ -1844,7 +2136,8 @@
     "K7",
     "K6"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P083",
@@ -1864,7 +2157,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P084",
@@ -1884,7 +2178,8 @@
     "K1",
     "K3"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P085",
@@ -1904,7 +2199,8 @@
     "K3",
     "K5"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P086",
@@ -1923,7 +2219,8 @@
    "likely_issues": [
     "K11"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P087",
@@ -1943,7 +2240,8 @@
     "K1",
     "K2"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P088",
@@ -1963,7 +2261,8 @@
     "K8",
     "K9"
    ],
-   "ux_role": true
+   "ux_role": true,
+   "stance": "reviewer"
   },
   {
    "id": "P089",
@@ -1985,7 +2284,20 @@
     "K8",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "outputs_external": true,
+     "locales": "en"
+    }
+   ],
+   "context": {
+    "lang": {
+     "en": 1.0
+    },
+    "l2": 1.0
+   }
   },
   {
    "id": "P090",
@@ -2008,7 +2320,11 @@
     "K8",
     "K10"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "context": {
+    "l2": 1.0
+   }
   },
   {
    "id": "P091",
@@ -2028,7 +2344,13 @@
     "K1",
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "hiring": "students"
+    }
+   ]
   },
   {
    "id": "P092",
@@ -2050,7 +2372,8 @@
     "K11",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
   },
   {
    "id": "P093",
@@ -2072,7 +2395,13 @@
     "K4",
     "K12"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "context": {
+    "input": {
+     "zoom200": 1.0
+    }
+   }
   },
   {
    "id": "P094",
@@ -2093,7 +2422,21 @@
    "likely_issues": [
     "K4"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "devices": "phone"
+    },
+    {
+     "outputs_external": true
+    }
+   ],
+   "context": {
+    "device": {
+     "phone": 1.0
+    }
+   }
   },
   {
    "id": "P095",
@@ -2115,7 +2458,18 @@
     "K5",
     "K6"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "devices": "laptop"
+    }
+   ],
+   "context": {
+    "device": {
+     "laptop": 1.0
+    }
+   }
   },
   {
    "id": "P096",
@@ -2134,9 +2488,14 @@
    "motive": "achievement",
    "goal_ja": "グラフの線を見分ける",
    "likely_issues": [
-    "K12"
+    "K12",
+    "K23"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "context": {
+    "vision": "cvd"
+   }
   },
   {
    "id": "P097",
@@ -2154,9 +2513,20 @@
    "goal_ja": "安全に配れるか見る",
    "likely_issues": [
     "K2",
-    "K16"
+    "K16",
+    "K19"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "data": [
+      "internal",
+      "confidential",
+      "personal"
+     ]
+    }
+   ]
   },
   {
    "id": "P098",
@@ -2178,7 +2548,13 @@
     "K12",
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "suppliers"
+    }
+   ]
   },
   {
    "id": "P099",
@@ -2199,7 +2575,20 @@
    "likely_issues": [
     "K8"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "locales": "en",
+     "min_team_size": 10
+    }
+   ],
+   "context": {
+    "lang": {
+     "en": 1.0
+    },
+    "l2": 1.0
+   }
   },
   {
    "id": "P100",
@@ -2221,7 +2610,2801 @@
     "K13",
     "K9"
    ],
-   "ux_role": false
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P101",
+   "group": "I",
+   "title": {
+    "ja": "同業他社から来た設計者（前の会社の道具に慣れている）",
+    "en": "Design engineer from a competitor (used to their tools)",
+    "de": "Konstrukteur vom Wettbewerber (an dessen Werkzeuge gewöhnt)"
+   },
+   "weight": 3,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "前の会社のやり方との違いをすぐつかむ",
+   "likely_issues": [
+    "K24",
+    "K7",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P102",
+   "group": "I",
+   "title": {
+    "ja": "医療機器から来た技術者",
+    "en": "Engineer from medical devices",
+    "de": "Ingenieur aus der Medizintechnik"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    3,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "規制の厳しい分野の目で、記録と根拠を確かめる",
+   "likely_issues": [
+    "K21",
+    "K12",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P103",
+   "group": "I",
+   "title": {
+    "ja": "半導体から来た技術者",
+    "en": "Engineer from semiconductors",
+    "de": "Ingenieur aus der Halbleiterbranche"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "ばらつきと統計の扱いを確かめる",
+   "likely_issues": [
+    "K13",
+    "K22",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P104",
+   "group": "I",
+   "title": {
+    "ja": "化学メーカーから来た技術者",
+    "en": "Engineer from the chemical industry",
+    "de": "Ingenieur aus der chemischen Industrie"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    2,
+    3
+   ],
+   "motive": "achievement",
+   "goal_ja": "材料の言葉と単位の違いを読み替える",
+   "likely_issues": [
+    "K8",
+    "K10",
+    "K24"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P105",
+   "group": "I",
+   "title": {
+    "ja": "海外から来た技術者（日本語は第二言語）",
+    "en": "Engineer hired from abroad (Japanese as a second language)",
+    "de": "Aus dem Ausland eingestellter Ingenieur (Japanisch als Zweitsprache)"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    3,
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "日本語の画面で、同じ作業を同じ速さでこなす",
+   "likely_issues": [
+    "K9",
+    "K10",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "hiring": "mid_career",
+     "locales": "ja"
+    }
+   ],
+   "context": {
+    "l2": 1.0,
+    "lang": {
+     "ja": 1.0
+    }
+   }
+  },
+  {
+   "id": "P106",
+   "group": "I",
+   "title": {
+    "ja": "他社の CAE に慣れた解析者",
+    "en": "Analyst used to another vendor's CAE",
+    "de": "Berechner, an fremde CAE-Software gewöhnt"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "慣れた道具と同じ条件で答えを比べる",
+   "likely_issues": [
+    "K24",
+    "K13",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P107",
+   "group": "I",
+   "title": {
+    "ja": "研究職から開発へ移った人",
+    "en": "Researcher moved into development",
+    "de": "Aus der Forschung in die Entwicklung gewechselt"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "expert",
+   "stage": [
+    2,
+    4
+   ],
+   "motive": "achievement",
+   "goal_ja": "手法の前提と限界を確かめてから使う",
+   "likely_issues": [
+    "K21",
+    "K25",
+    "K13"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P108",
+   "group": "I",
+   "title": {
+    "ja": "製造現場から設計へ移った人",
+    "en": "Moved from the shop floor into design",
+    "de": "Aus der Fertigung in die Konstruktion gewechselt"
+   },
+   "weight": 3,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    6
+   ],
+   "motive": "affiliation",
+   "goal_ja": "現場の言葉で、図面に入れる数字を出す",
+   "likely_issues": [
+    "K8",
+    "K9",
+    "K1"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P109",
+   "group": "J",
+   "title": {
+    "ja": "情報（計算機科学）の専門家",
+    "en": "Computer scientist",
+    "de": "Informatiker"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "計算の手順と数値の誤差が説明されているかを見る",
+   "likely_issues": [
+    "K21",
+    "K22",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "computing"
+    },
+    {
+     "audience": "academia"
+    }
+   ]
+  },
+  {
+   "id": "P110",
+   "group": "J",
+   "title": {
+    "ja": "電気電子の専門家",
+    "en": "Electrical and electronics expert",
+    "de": "Experte für Elektrotechnik und Elektronik"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "回路の式と単位が分野の定義どおりかを見る",
+   "likely_issues": [
+    "K8",
+    "K13",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "electrical"
+    }
+   ]
+  },
+  {
+   "id": "P111",
+   "group": "J",
+   "title": {
+    "ja": "物理（音響・振動）の専門家",
+    "en": "Physicist (acoustics, vibration)",
+    "de": "Physiker (Akustik, Schwingungen)"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "モデルの前提と使える周波数の範囲を確かめる",
+   "likely_issues": [
+    "K13",
+    "K25",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "acoustics"
+    }
+   ]
+  },
+  {
+   "id": "P112",
+   "group": "J",
+   "title": {
+    "ja": "物理（固体・磁性）の専門家",
+    "en": "Physicist (solid state, magnetism)",
+    "de": "Physiker (Festkörper, Magnetismus)"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "材料の特性の値の出どころを確かめる",
+   "likely_issues": [
+    "K13",
+    "K25",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "electromagnetics"
+    }
+   ]
+  },
+  {
+   "id": "P113",
+   "group": "J",
+   "title": {
+    "ja": "化学（高分子）の専門家",
+    "en": "Polymer chemist",
+    "de": "Polymerchemiker"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "温度と時間で変わる物性の扱いを確かめる",
+   "likely_issues": [
+    "K13",
+    "K8",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "chemistry"
+    }
+   ]
+  },
+  {
+   "id": "P114",
+   "group": "J",
+   "title": {
+    "ja": "化学（接着・表面）の専門家",
+    "en": "Chemist (adhesion, surfaces)",
+    "de": "Chemiker (Kleben, Oberflächen)"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "接着の条件と劣化の扱いが抜けていないかを見る",
+   "likely_issues": [
+    "K13",
+    "K25",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "chemistry"
+    }
+   ]
+  },
+  {
+   "id": "P115",
+   "group": "J",
+   "title": {
+    "ja": "生化学・生物の専門家",
+    "en": "Biochemist / biologist",
+    "de": "Biochemiker / Biologe"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "ばらつきの大きい試料の扱いと統計を確かめる",
+   "likely_issues": [
+    "K13",
+    "K21",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "biology"
+    }
+   ]
+  },
+  {
+   "id": "P116",
+   "group": "J",
+   "title": {
+    "ja": "機械力学（振動・強度）の専門家",
+    "en": "Expert in engineering mechanics (vibration, strength)",
+    "de": "Experte für Technische Mechanik (Schwingung, Festigkeit)"
+   },
+   "weight": 1,
+   "years": "18 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "境界条件と安全率の置き方を確かめる",
+   "likely_issues": [
+    "K13",
+    "K25",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "mechanics"
+    }
+   ]
+  },
+  {
+   "id": "P117",
+   "group": "J",
+   "title": {
+    "ja": "統計の専門家",
+    "en": "Statistician",
+    "de": "Statistiker"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "平均だけでなく、ばらつきと信頼区間が出ているかを見る",
+   "likely_issues": [
+    "K13",
+    "K22",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "statistics"
+    }
+   ]
+  },
+  {
+   "id": "P118",
+   "group": "J",
+   "title": {
+    "ja": "数値解析（応用数学）の専門家",
+    "en": "Numerical analyst (applied mathematics)",
+    "de": "Numeriker (angewandte Mathematik)"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "収束と格子の細かさの影響が確かめられるかを見る",
+   "likely_issues": [
+    "K21",
+    "K13",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "fields": "numerics"
+    },
+    {
+     "long_compute": true,
+     "audience": "academia"
+    }
+   ]
+  },
+  {
+   "id": "P119",
+   "group": "K",
+   "title": {
+    "ja": "修士の学生（研究で道具を使う）",
+    "en": "Master's student (uses the tool for research)",
+    "de": "Masterstudent (nutzt das Werkzeug in der Forschung)"
+   },
+   "weight": 2,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "研究の比較に使える結果を、手順ごと残す",
+   "likely_issues": [
+    "K1",
+    "K21",
+    "K9"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P120",
+   "group": "K",
+   "title": {
+    "ja": "博士の学生（手法を論文に書く）",
+    "en": "Doctoral student (writes the method into a paper)",
+    "de": "Doktorand (beschreibt die Methode in einer Veröffentlichung)"
+   },
+   "weight": 2,
+   "years": "3 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "論文に書ける形で、版・入力・式の出典を残す",
+   "likely_issues": [
+    "K21",
+    "K25",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P121",
+   "group": "K",
+   "title": {
+    "ja": "高専の学生",
+    "en": "Technical college student (kosen)",
+    "de": "Student einer technischen Fachschule (Kōsen)"
+   },
+   "weight": 1,
+   "years": "0.5 年",
+   "expertise": "novice",
+   "stage": [
+    3
+   ],
+   "motive": "affiliation",
+   "goal_ja": "実習の課題を例の値でやりきる",
+   "likely_issues": [
+    "K1",
+    "K8",
+    "K9"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "hiring": "students"
+    },
+    {
+     "audience": "academia"
+    }
+   ]
+  },
+  {
+   "id": "P122",
+   "group": "K",
+   "title": {
+    "ja": "学部の卒業研究生",
+    "en": "Undergraduate thesis student",
+    "de": "Bachelorand"
+   },
+   "weight": 1,
+   "years": "0.5 年",
+   "expertise": "novice",
+   "stage": [
+    3,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "卒業研究のグラフを作って先生に見せる",
+   "likely_issues": [
+    "K1",
+    "K9",
+    "K3"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P123",
+   "group": "K",
+   "title": {
+    "ja": "留学生（英語で読む）",
+    "en": "International student (reads in English)",
+    "de": "Internationaler Student (liest auf Englisch)"
+   },
+   "weight": 1,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "英語の画面で研究室の手順についていく",
+   "likely_issues": [
+    "K9",
+    "K8",
+    "K17"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "academia",
+     "locales": "en"
+    }
+   ],
+   "context": {
+    "lang": {
+     "en": 1.0
+    },
+    "l2": 1.0
+   }
+  },
+  {
+   "id": "P124",
+   "group": "L",
+   "title": {
+    "ja": "専門分野の教授",
+    "en": "Professor in the field",
+    "de": "Professor im Fachgebiet"
+   },
+   "weight": 1,
+   "years": "25 年",
+   "expertise": "expert",
+   "stage": [
+    1,
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "学生に使わせてよい道具かを、根拠と限界で決める",
+   "likely_issues": [
+    "K25",
+    "K21",
+    "K13"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P125",
+   "group": "L",
+   "title": {
+    "ja": "査読者の目で見る研究者",
+    "en": "Researcher reviewing like a referee",
+    "de": "Forschende mit Gutachterblick"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "結果を同じ条件で再現できるかを確かめる",
+   "likely_issues": [
+    "K21",
+    "K25",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P126",
+   "group": "L",
+   "title": {
+    "ja": "共同研究先の研究者",
+    "en": "Researcher at a partner institute",
+    "de": "Forschende am Partnerinstitut"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "受け取ったデータと結果を自分の環境で読み直す",
+   "likely_issues": [
+    "K19",
+    "K21",
+    "K22"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "academia"
+    },
+    {
+     "outputs_external": true,
+     "fields": [
+      "computing",
+      "acoustics",
+      "electromagnetics",
+      "chemistry",
+      "biology",
+      "mechanics",
+      "statistics",
+      "numerics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P127",
+   "group": "L",
+   "title": {
+    "ja": "公的研究機関の研究員",
+    "en": "Researcher at a public research institute",
+    "de": "Forschende an einem öffentlichen Forschungsinstitut"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "閉じた環境でも、記録の残る形で結果を出す",
+   "likely_issues": [
+    "K21",
+    "K12",
+    "K20"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P128",
+   "group": "M",
+   "title": {
+    "ja": "データエンジニア（取り込み・形式の変換）",
+    "en": "Data engineer (ingest, format conversion)",
+    "de": "Data Engineer (Datenimport, Formatumwandlung)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "結果を機械で読める形で、ほかの仕組みへ流す",
+   "likely_issues": [
+    "K22",
+    "K21",
+    "K26"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "automation": true
+    },
+    {
+     "product": [
+      "measurement",
+      "converter",
+      "dashboard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P129",
+   "group": "M",
+   "title": {
+    "ja": "バックエンド・バッチ処理の技術者",
+    "en": "Backend and batch engineer",
+    "de": "Backend- und Batch-Entwickler"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "同じ計算を夜間にまとめて回す",
+   "likely_issues": [
+    "K22",
+    "K14",
+    "K26"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "automation": true
+    },
+    {
+     "deploy": "saas"
+    }
+   ]
+  },
+  {
+   "id": "P130",
+   "group": "M",
+   "title": {
+    "ja": "CAE の計算基盤の担当（計算サーバー・ジョブ管理）",
+    "en": "CAE compute infrastructure (servers, job scheduling)",
+    "de": "CAE-Recheninfrastruktur (Server, Job-Verwaltung)"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "長い計算を止め・再開し、資源を食い尽くさせない",
+   "likely_issues": [
+    "K14",
+    "K22",
+    "K20"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "long_compute": true,
+     "min_team_size": 10
+    },
+    {
+     "long_compute": true,
+     "automation": true
+    }
+   ]
+  },
+  {
+   "id": "P131",
+   "group": "M",
+   "title": {
+    "ja": "データサイエンティスト",
+    "en": "Data scientist",
+    "de": "Data Scientist"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "まとめて取り出して自分の解析にかける",
+   "likely_issues": [
+    "K22",
+    "K21",
+    "K13"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "automation": true
+    },
+    {
+     "product": [
+      "measurement",
+      "dashboard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P132",
+   "group": "M",
+   "title": {
+    "ja": "ML エンジニア",
+    "en": "ML engineer",
+    "de": "ML-Ingenieur"
+   },
+   "weight": 1,
+   "years": "5 年",
+   "expertise": "expert",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "結果を学習用のデータとして使える形で集める",
+   "likely_issues": [
+    "K22",
+    "K21",
+    "K19"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "automation": true
+    },
+    {
+     "ai_use_likely": true,
+     "min_team_size": 20
+    }
+   ]
+  },
+  {
+   "id": "P133",
+   "group": "M",
+   "title": {
+    "ja": "運用（DevOps・SRE）",
+    "en": "Operations (DevOps, SRE)",
+    "de": "Betrieb (DevOps, SRE)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "止まらず、更新しても前の結果が読める",
+   "likely_issues": [
+    "K20",
+    "K19",
+    "K14"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "deploy": [
+      "saas",
+      "intranet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P134",
+   "group": "M",
+   "title": {
+    "ja": "社内ツールの保守を引き継ぐ開発者",
+    "en": "Developer inheriting an internal tool",
+    "de": "Entwickler, der ein internes Werkzeug übernimmt"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "作った人がいなくても、どの式がどこにあるかを追える",
+   "likely_issues": [
+    "K21",
+    "K22",
+    "K7"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "deploy": [
+      "single_file",
+      "intranet",
+      "desktop"
+     ],
+     "data": [
+      "internal",
+      "confidential",
+      "personal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P135",
+   "group": "M",
+   "title": {
+    "ja": "API で連携させる自動化担当",
+    "en": "Automation engineer connecting via API",
+    "de": "Automatisierer, der über Schnittstellen anbindet"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "画面を触らずに入力と結果をやり取りする",
+   "likely_issues": [
+    "K22",
+    "K26",
+    "K19"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P136",
+   "group": "N",
+   "title": {
+    "ja": "情報セキュリティの担当（データの持ち出し）",
+    "en": "Information security officer (data leaving)",
+    "de": "Informationssicherheitsbeauftragter (Datenabfluss)"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "社内のデータがどこへも送られないことを確かめる",
+   "likely_issues": [
+    "K19",
+    "K20",
+    "K26"
+   ],
+   "ux_role": false,
+   "stance": "reviewer"
+  },
+  {
+   "id": "P137",
+   "group": "N",
+   "title": {
+    "ja": "サーバー・インフラの管理",
+    "en": "Server and infrastructure administrator",
+    "de": "Server- und Infrastrukturadministrator"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "社内の網の中だけで動き、更新を管理できる",
+   "likely_issues": [
+    "K20",
+    "K19",
+    "K14"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "deploy": [
+      "intranet",
+      "saas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P138",
+   "group": "N",
+   "title": {
+    "ja": "アクセス権・ID の管理",
+    "en": "Access rights and identity management",
+    "de": "Berechtigungs- und Identitätsverwaltung"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "誰が何を見られるかを、役割ごとに決めて確かめる",
+   "likely_issues": [
+    "K19",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "shared": true,
+     "data": [
+      "internal",
+      "confidential",
+      "personal"
+     ]
+    },
+    {
+     "deploy": "saas"
+    }
+   ]
+  },
+  {
+   "id": "P139",
+   "group": "N",
+   "title": {
+    "ja": "個人情報の担当（GDPR を含む）",
+    "en": "Data protection officer (incl. GDPR)",
+    "de": "Datenschutzbeauftragter (inkl. DSGVO)"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "個人に結びつく情報を集めない・残さない",
+   "likely_issues": [
+    "K19",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "data": "personal"
+    },
+    {
+     "regulated": "privacy"
+    }
+   ]
+  },
+  {
+   "id": "P140",
+   "group": "N",
+   "title": {
+    "ja": "内部監査・内部統制",
+    "en": "Internal audit and controls",
+    "de": "Interne Revision und Kontrollsystem"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "誰がいつ何を変えたかを後から追える",
+   "likely_issues": [
+    "K21",
+    "K12",
+    "K16"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "outputs_external": true,
+     "data": [
+      "internal",
+      "confidential",
+      "personal"
+     ]
+    },
+    {
+     "regulated": [
+      "quality_mgmt",
+      "functional_safety"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P141",
+   "group": "N",
+   "title": {
+    "ja": "品質の文書管理（ISO 9001）",
+    "en": "Quality document control (ISO 9001)",
+    "de": "Dokumentenlenkung (ISO 9001)"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "版と承認の記録がある結果だけを正式の文書に使う",
+   "likely_issues": [
+    "K21",
+    "K12",
+    "K7"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "regulated": "quality_mgmt"
+    },
+    {
+     "outputs_external": true,
+     "data": [
+      "internal",
+      "confidential"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P142",
+   "group": "N",
+   "title": {
+    "ja": "記録の保存（記録管理）",
+    "en": "Records retention",
+    "de": "Aufbewahrung von Aufzeichnungen"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "決めた年数、読める形で結果を残す",
+   "likely_issues": [
+    "K21",
+    "K12",
+    "K2"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "regulated": [
+      "quality_mgmt",
+      "functional_safety",
+      "chemicals",
+      "export"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P143",
+   "group": "N",
+   "title": {
+    "ja": "ソフト資産・ライセンスの管理",
+    "en": "Software asset and licence management",
+    "de": "Software-Asset- und Lizenzmanagement"
+   },
+   "weight": 1,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "使っている部品のライセンスと配り先を把握する",
+   "likely_issues": [
+    "K19",
+    "K20"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "data": [
+      "internal",
+      "confidential",
+      "personal"
+     ],
+     "min_team_size": 20
+    }
+   ]
+  },
+  {
+   "id": "P144",
+   "group": "O",
+   "title": {
+    "ja": "機能安全の担当（ISO 26262）",
+    "en": "Functional safety engineer (ISO 26262)",
+    "de": "Funktionale Sicherheit (ISO 26262)"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "安全の判断に使う結果の根拠と確かめた範囲を追う",
+   "likely_issues": [
+    "K21",
+    "K13",
+    "K26"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "regulated": "functional_safety"
+    }
+   ]
+  },
+  {
+   "id": "P145",
+   "group": "O",
+   "title": {
+    "ja": "化学物質の規制の担当（RoHS・REACH）",
+    "en": "Chemical compliance (RoHS, REACH)",
+    "de": "Stoffkonformität (RoHS, REACH)"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "材料の名前と含有の情報が書き出しに正しく残る",
+   "likely_issues": [
+    "K12",
+    "K21",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "regulated": "chemicals"
+    }
+   ]
+  },
+  {
+   "id": "P146",
+   "group": "O",
+   "title": {
+    "ja": "知財の担当（特許・ライセンス）",
+    "en": "IP specialist (patents, licences)",
+    "de": "Patent- und Lizenzfachmann"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    1,
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "外に出す結果と、使った手法の権利を確かめる",
+   "likely_issues": [
+    "K12",
+    "K19",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "regulated": "ip"
+    }
+   ]
+  },
+  {
+   "id": "P147",
+   "group": "O",
+   "title": {
+    "ja": "輸出管理の担当（技術データ）",
+    "en": "Export control officer (technical data)",
+    "de": "Exportkontrollbeauftragter (technische Daten)"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "技術データが国外へ送られる経路を把握する",
+   "likely_issues": [
+    "K19",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "reviewer",
+   "applies": [
+    {
+     "regulated": "export"
+    }
+   ]
+  },
+  {
+   "id": "P148",
+   "group": "P",
+   "title": {
+    "ja": "生産技術",
+    "en": "Production engineer",
+    "de": "Fertigungsplaner"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "設計の結果を工程と治具の条件へ読み替える",
+   "likely_issues": [
+    "K24",
+    "K11",
+    "K5"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "manufacturing"
+    }
+   ]
+  },
+  {
+   "id": "P149",
+   "group": "P",
+   "title": {
+    "ja": "現場のリーダー（手袋をしたまま操作）",
+    "en": "Shop-floor lead (operates with gloves)",
+    "de": "Schichtführer in der Fertigung (bedient mit Handschuhen)"
+   },
+   "weight": 2,
+   "years": "15 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "ライン脇の端末で、判定だけをすぐ見る",
+   "likely_issues": [
+    "K4",
+    "K5",
+    "K17"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "devices": "shopfloor"
+    }
+   ],
+   "context": {
+    "device": {
+     "tablet": 1.0
+    },
+    "input": {
+     "touch": 1.0
+    }
+   }
+  },
+  {
+   "id": "P150",
+   "group": "P",
+   "title": {
+    "ja": "設備の保全",
+    "en": "Maintenance technician",
+    "de": "Instandhalter"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "止まった理由を、短い言葉の手順でつかむ",
+   "likely_issues": [
+    "K9",
+    "K8",
+    "K20"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "manufacturing"
+    }
+   ]
+  },
+  {
+   "id": "P151",
+   "group": "P",
+   "title": {
+    "ja": "市場の不具合の対応",
+    "en": "Field failure analyst",
+    "de": "Analyst für Feldausfälle"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "当時の設計の結果を、条件ごと取り出して比べる",
+   "likely_issues": [
+    "K21",
+    "K13",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "manufacturing"
+    },
+    {
+     "outputs_external": true,
+     "regulated": [
+      "quality_mgmt",
+      "functional_safety"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P152",
+   "group": "Q",
+   "title": {
+    "ja": "客先の購買",
+    "en": "Customer's purchaser",
+    "de": "Einkäufer beim Kunden"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    1
+   ],
+   "motive": "power",
+   "goal_ja": "書き出しだけを読んで、条件と価格の根拠をつかむ",
+   "likely_issues": [
+    "K12",
+    "K9",
+    "K8"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P153",
+   "group": "Q",
+   "title": {
+    "ja": "客先の品質監査員（VDA）",
+    "en": "Customer quality auditor (VDA)",
+    "de": "Qualitätsauditor des Kunden (VDA)"
+   },
+   "weight": 1,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "結果がどの版・どの入力から出たかを示させる",
+   "likely_issues": [
+    "K21",
+    "K12",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P154",
+   "group": "Q",
+   "title": {
+    "ja": "客先の技術者（ドイツ語で読む）",
+    "en": "Customer engineer (reads in German)",
+    "de": "Ingenieur beim Kunden (liest auf Deutsch)"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "ドイツ語の書き出しで、数値と単位を正しく読む",
+   "likely_issues": [
+    "K17",
+    "K18",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "outputs_external": true,
+     "locales": "de"
+    }
+   ],
+   "context": {
+    "lang": {
+     "de": 1.0
+    }
+   }
+  },
+  {
+   "id": "P155",
+   "group": "Q",
+   "title": {
+    "ja": "協力会社の品質担当",
+    "en": "Supplier quality engineer",
+    "de": "Lieferantenqualität (Zulieferer)"
+   },
+   "weight": 1,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "渡された結果を、自社の記録として残せる形でもらう",
+   "likely_issues": [
+    "K12",
+    "K19",
+    "K9"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": "suppliers"
+    }
+   ]
+  },
+  {
+   "id": "P156",
+   "group": "R",
+   "title": {
+    "ja": "時短勤務で中断が多い",
+    "en": "Part-time with many interruptions",
+    "de": "Teilzeit mit häufigen Unterbrechungen"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "途中でやめても、次の日に続きから始める",
+   "likely_issues": [
+    "K2",
+    "K11",
+    "K6"
+   ],
+   "ux_role": false,
+   "stance": "target"
+  },
+  {
+   "id": "P157",
+   "group": "R",
+   "title": {
+    "ja": "在宅で遅い回線（VPN 越し）",
+    "en": "Working from home over a slow VPN",
+    "de": "Homeoffice über ein langsames VPN"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "重い画面でも待たされずに作業を進める",
+   "likely_issues": [
+    "K14",
+    "K20",
+    "K2"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "deploy": [
+      "intranet",
+      "saas"
+     ]
+    },
+    {
+     "network": "restricted"
+    }
+   ],
+   "context": {
+    "network": "slow"
+   }
+  },
+  {
+   "id": "P158",
+   "group": "R",
+   "title": {
+    "ja": "夜勤（相談できる人がいない）",
+    "en": "Night shift (nobody to ask)",
+    "de": "Nachtschicht (niemand zum Fragen)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "説明を読むだけで、迷わず判定まで進む",
+   "likely_issues": [
+    "K3",
+    "K9",
+    "K1"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "audience": [
+      "manufacturing",
+      "test_quality"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P159",
+   "group": "R",
+   "title": {
+    "ja": "外部モニターなしのノート PC",
+    "en": "Laptop without an external monitor",
+    "de": "Laptop ohne externen Monitor"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "小さな画面でも、入力と結果を同時に見る",
+   "likely_issues": [
+    "K5",
+    "K6",
+    "K17"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "devices": "laptop"
+    }
+   ],
+   "context": {
+    "device": {
+     "laptop": 1.0
+    }
+   }
+  },
+  {
+   "id": "P160",
+   "group": "R",
+   "title": {
+    "ja": "耳が聞こえにくい技術者",
+    "en": "Engineer who is hard of hearing",
+    "de": "Schwerhöriger Ingenieur"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "音でしか伝わらない情報を、文字と図で受け取る",
+   "likely_issues": [
+    "K23",
+    "K4"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "context": {
+    "hearing": "low"
+   }
+  },
+  {
+   "id": "P161",
+   "group": "R",
+   "title": {
+    "ja": "片手で操作（手首のけが）",
+    "en": "One-handed (wrist injury)",
+    "de": "Einhändig (Handgelenksverletzung)"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "ドラッグや細かい操作なしで作業を終える",
+   "likely_issues": [
+    "K15",
+    "K4",
+    "K5"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "context": {
+    "input": {
+     "keyboard": 0.5,
+     "mouse": 0.5
+    }
+   }
+  },
+  {
+   "id": "P162",
+   "group": "R",
+   "title": {
+    "ja": "読むのが苦手（ディスレクシア）",
+    "en": "Reading difficulty (dyslexia)",
+    "de": "Leseschwierigkeiten (Legasthenie)"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "短い文と図で、手順を取り違えずに進む",
+   "likely_issues": [
+    "K9",
+    "K8",
+    "K10"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "context": {
+    "read_share": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  {
+   "id": "P163",
+   "group": "R",
+   "title": {
+    "ja": "社内の古いブラウザ",
+    "en": "Locked-down old company browser",
+    "de": "Veralteter, gesperrter Firmenbrowser"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "更新できないブラウザでも、画面が崩れずに動く",
+   "likely_issues": [
+    "K20",
+    "K17"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "deploy": [
+      "intranet",
+      "single_file"
+     ]
+    },
+    {
+     "network": [
+      "restricted",
+      "offline"
+     ]
+    }
+   ],
+   "context": {
+    "browser": "old"
+   }
+  },
+  {
+   "id": "P164",
+   "group": "R",
+   "title": {
+    "ja": "ネットにつながらない PC",
+    "en": "Offline PC (no internet)",
+    "de": "Offline-PC (ohne Internet)"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "外の網なしで、全部の機能を使う",
+   "likely_issues": [
+    "K20",
+    "K19"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "network": [
+      "offline",
+      "restricted"
+     ]
+    }
+   ],
+   "context": {
+    "network": "offline"
+   }
+  },
+  {
+   "id": "P165",
+   "group": "R",
+   "title": {
+    "ja": "ファイルの持ち込みに制限がある客先",
+    "en": "Customer site with file transfer restrictions",
+    "de": "Kundenstandort mit Dateitransfer-Beschränkungen"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "決まった形式のファイルだけで、結果を受け渡す",
+   "likely_issues": [
+    "K20",
+    "K22",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "outputs_external": true
+    }
+   ]
+  },
+  {
+   "id": "P166",
+   "group": "S",
+   "title": {
+    "ja": "旧システムと比べて文句を言う人",
+    "en": "Compares with the old system and complains",
+    "de": "Vergleicht mit dem Altsystem und beschwert sich"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "前のやり方と同じ答えが、同じ手間で出ることを確かめる",
+   "likely_issues": [
+    "K24",
+    "K7",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "replaces": [
+      "spreadsheet",
+      "legacy_system",
+      "other_vendor",
+      "manual"
+     ]
+    }
+   ],
+   "sources": [
+    "Balliet2014"
+   ],
+   "reaction_ja": "「前の Excel なら 1 回で出た」と言い、同じ例で答えが違うと使わなくなる",
+   "counter_ja": "前の道具との対応表。同じ例で同じ答えになることを見せ、違う所は理由を書く"
+  },
+  {
+   "id": "P167",
+   "group": "S",
+   "title": {
+    "ja": "批判したいだけの人",
+    "en": "Criticises for the sake of it",
+    "de": "Kritisiert um der Kritik willen"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "欠点を見つけて、使わない理由にする",
+   "likely_issues": [
+    "K25",
+    "K13",
+    "K3"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "sources": [
+    "JettenHornsey2014",
+    "Ostrom2000"
+   ],
+   "reaction_ja": "小さな欠点を一つ見つけると、全体を否定する",
+   "counter_ja": "限界と確かめた範囲を先に書く。指摘を受け付ける場所と、直ったかどうかを見せる"
+  },
+  {
+   "id": "P168",
+   "group": "S",
+   "title": {
+    "ja": "建設的に反対する人",
+    "en": "Constructive dissenter",
+    "de": "Konstruktiver Widersprecher"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "よくするために反例を持ってきて、直るまで確かめる",
+   "likely_issues": [
+    "K25",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "sources": [
+    "JettenHornsey2014"
+   ],
+   "reaction_ja": "反例と条件を持ってきて、どこが違うかを示す",
+   "counter_ja": "反例を入れて試せ、結果を残せる。反対意見がそのままテストの例になる"
+  },
+  {
+   "id": "P169",
+   "group": "S",
+   "title": {
+    "ja": "外の部署・他社から批判する人",
+    "en": "Critic from another department or company",
+    "de": "Kritiker aus einer anderen Abteilung oder Firma"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "社内の人の言葉ではなく、根拠そのものを見せてもらう",
+   "likely_issues": [
+    "K25",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "outputs_external": true
+    },
+    {
+     "multi_audience": true
+    }
+   ],
+   "sources": [
+    "JettenHornsey2014"
+   ],
+   "reaction_ja": "内の人の説明を信じず、外から見える根拠だけで判断する",
+   "counter_ja": "社内の人の言葉に頼らない根拠（公開の文献、確かめた例、版）が画面と書き出しにある"
+  },
+  {
+   "id": "P170",
+   "group": "S",
+   "title": {
+    "ja": "ただ乗りする人",
+    "en": "Free rider",
+    "de": "Trittbrettfahrer"
+   },
+   "weight": 1,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "共有の結果は使うが、自分の分は戻さない",
+   "likely_issues": [
+    "K27",
+    "K22"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "shared": true
+    }
+   ],
+   "sources": [
+    "Kerr1983",
+    "CabreraCabrera2002"
+   ],
+   "reaction_ja": "共有のライブラリや結果は使うが、自分の測定や直しは戻さない",
+   "counter_ja": "戻す手間を最小にする。戻した人の名前を残す（見返りを変える）"
+  },
+  {
+   "id": "P171",
+   "group": "S",
+   "title": {
+    "ja": "損をしたくなくて手を引く人",
+    "en": "Holds back so as not to be the sucker",
+    "de": "Hält sich zurück, um nicht der Dumme zu sein"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "自分だけが手間をかける形を避ける",
+   "likely_issues": [
+    "K27",
+    "K11"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "shared": true
+    }
+   ],
+   "sources": [
+    "Kerr1983"
+   ],
+   "reaction_ja": "自分だけが入力や確認をしていると感じると、やめる",
+   "counter_ja": "誰がどれだけ戻したか・確かめたかが見える"
+  },
+  {
+   "id": "P172",
+   "group": "S",
+   "title": {
+    "ja": "集団の中で手を抜く人",
+    "en": "Social loafer",
+    "de": "Hält in der Gruppe Leistung zurück"
+   },
+   "weight": 1,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "誰かが見ただろうと、確認を飛ばす",
+   "likely_issues": [
+    "K21",
+    "K27"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "shared": true
+    },
+    {
+     "min_team_size": 5,
+     "outputs_external": true
+    }
+   ],
+   "sources": [
+    "Kerr1983",
+    "Baumeister2016"
+   ],
+   "reaction_ja": "審査で「誰かが見ただろう」と確認を飛ばす",
+   "counter_ja": "誰が何を確かめたかの記録（確認の印と日付）"
+  },
+  {
+   "id": "P173",
+   "group": "S",
+   "title": {
+    "ja": "知識を抱え込む人",
+    "en": "Keeps know-how to themselves",
+    "de": "Behält sein Wissen für sich"
+   },
+   "weight": 2,
+   "years": "20 年",
+   "expertise": "expert",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "自分のコツが道具に入っても、自分の役割が残ることを確かめる",
+   "likely_issues": [
+    "K27",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "shared": true
+    },
+    {
+     "replaces": [
+      "manual",
+      "spreadsheet"
+     ]
+    }
+   ],
+   "sources": [
+    "CabreraCabrera2002"
+   ],
+   "reaction_ja": "自分のコツが道具に入ると自分の価値が下がると感じ、協力しないか欠点を言い立てる",
+   "counter_ja": "入れた知識に名前と出典を残す。専門家として確かめる役を作る"
+  },
+  {
+   "id": "P174",
+   "group": "S",
+   "title": {
+    "ja": "周りが使えば使う人",
+    "en": "Joins in if others do (conditional cooperator)",
+    "de": "Macht mit, wenn andere mitmachen"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "同僚が使っているのを見てから使う",
+   "likely_issues": [
+    "K1",
+    "K27"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "adoption": "voluntary"
+    }
+   ],
+   "sources": [
+    "Ostrom2000",
+    "Stout2011"
+   ],
+   "reaction_ja": "同僚が使っている様子が見えれば使い、見えなければ様子を見る",
+   "counter_ja": "同じ部署の例や使われ方が見える（身近な手本）"
+  },
+  {
+   "id": "P175",
+   "group": "S",
+   "title": {
+    "ja": "自分のためだけに使う人",
+    "en": "Uses it only for themselves (individualist)",
+    "de": "Nutzt es nur für sich (Individualist)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "自分の作業が速くなる所だけを使う",
+   "likely_issues": [
+    "K21",
+    "K27"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "sources": [
+    "VanLange2013",
+    "Ostrom2000"
+   ],
+   "reaction_ja": "自分の作業が速くなる所だけ使い、記録や共有は省く",
+   "counter_ja": "記録や共有を、作業の副産物にする（追加の手間をなくす）"
+  },
+  {
+   "id": "P176",
+   "group": "S",
+   "title": {
+    "ja": "人に勝つために使う人",
+    "en": "Uses it to win arguments (competitor)",
+    "de": "Nutzt es, um andere zu übertrumpfen"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "自分に有利な結果を示して議論に勝つ",
+   "likely_issues": [
+    "K12",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "outputs_external": true
+    },
+    {
+     "shared": true
+    }
+   ],
+   "sources": [
+    "VanLange2013"
+   ],
+   "reaction_ja": "自分に有利な結果だけを書き出して、議論に勝とうとする",
+   "counter_ja": "書き出しに条件と全体の結果を必ず付ける"
+  },
+  {
+   "id": "P177",
+   "group": "S",
+   "title": {
+    "ja": "流行で飛びつき、すぐ離れる人",
+    "en": "Jumps on the hype and drops it quickly",
+    "de": "Springt auf den Hype auf und lässt schnell nach"
+   },
+   "weight": 1,
+   "years": "3 年",
+   "expertise": "novice",
+   "stage": [
+    3
+   ],
+   "motive": "affiliation",
+   "goal_ja": "最初の数分で、自分の役に立つかを決める",
+   "likely_issues": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "adoption": "voluntary",
+     "min_team_size": 20
+    }
+   ],
+   "sources": [
+    "Thomas2015"
+   ],
+   "reaction_ja": "最初の数分で成果が出ないと戻らない",
+   "counter_ja": "最初の作業が例ですぐ終わる。戻ったときに続きから始められる"
+  },
+  {
+   "id": "P178",
+   "group": "S",
+   "title": {
+    "ja": "評判のために推す人",
+    "en": "Champions it for their reputation",
+    "de": "Wirbt dafür für den eigenen Ruf"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "社内に広めて、自分の手柄にする",
+   "likely_issues": [
+    "K13",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "adoption": "voluntary"
+    }
+   ],
+   "sources": [
+    "Hardy2007"
+   ],
+   "reaction_ja": "社内に広めるが、限界を言わずに良い所だけを見せる",
+   "counter_ja": "「近似」「未確」の印が書き出しと画面写真にも残る"
+  },
+  {
+   "id": "P179",
+   "group": "S",
+   "title": {
+    "ja": "賛成だが自分は使わない人",
+    "en": "Approves for others, will not use it themselves",
+    "de": "Befürwortet es für andere, nutzt es selbst nicht"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "intermediate",
+   "stage": [
+    1
+   ],
+   "motive": "power",
+   "goal_ja": "皆が使うべきだと言い、自分は前のやり方を続ける",
+   "likely_issues": [
+    "K1",
+    "K24"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "adoption": "voluntary"
+    }
+   ],
+   "sources": [
+    "Bonnefon2016"
+   ],
+   "reaction_ja": "「皆が使うべき」と言うが、自分の仕事では前のやり方を続ける",
+   "counter_ja": "本人にとっての得（時間・手戻り）を最初の画面で見せる"
+  },
+  {
+   "id": "P180",
+   "group": "S",
+   "title": {
+    "ja": "誤りや誤用を知らせる人",
+    "en": "Reports errors or misuse (whistleblower)",
+    "de": "Meldet Fehler oder Missbrauch (Hinweisgeber)"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "誤りや改ざんの証拠を残し、安全に知らせる",
+   "likely_issues": [
+    "K21",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "target",
+   "applies": [
+    {
+     "outputs_external": true
+    },
+    {
+     "regulated": [
+      "functional_safety",
+      "quality_mgmt",
+      "chemicals",
+      "export"
+     ]
+    }
+   ],
+   "sources": [
+    "Anvari2019"
+   ],
+   "reaction_ja": "結果の誤りや改ざんに気づくと、証拠を残せて安全に知らせられる経路を探す",
+   "counter_ja": "変更の記録。問題を知らせる経路があり、知らせた人が不利にならない"
+  },
+  {
+   "id": "P181",
+   "group": "S",
+   "title": {
+    "ja": "脅威と感じて団結して拒む部署",
+    "en": "Department that closes ranks against it",
+    "de": "Abteilung, die sich geschlossen dagegen stellt"
+   },
+   "weight": 2,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "自分たちの判断の場を守る",
+   "likely_issues": [
+    "K24",
+    "K25"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "replaces": [
+      "spreadsheet",
+      "legacy_system",
+      "other_vendor",
+      "manual"
+     ],
+     "adoption": "mandated"
+    }
+   ],
+   "sources": [
+    "Turner1992"
+   ],
+   "reaction_ja": "自分たちの仕事を奪うものと見て、使わない理由を集団で作る",
+   "counter_ja": "その部署の判断を置き換えず助ける形にする。例と手順を一緒に作り、反対意見に記録で答える"
+  },
+  {
+   "id": "P182",
+   "group": "S",
+   "title": {
+    "ja": "追跡や操作を嫌う人",
+    "en": "Distrusts tracking and manipulative design",
+    "de": "Misstraut Tracking und manipulativem Design"
+   },
+   "weight": 1,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "自分の使い方が外へ送られないことを確かめる",
+   "likely_issues": [
+    "K19"
+   ],
+   "ux_role": false,
+   "stance": "persuade",
+   "applies": [
+    {
+     "deploy": [
+      "saas",
+      "intranet"
+     ]
+    },
+    {
+     "data": "personal"
+    }
+   ],
+   "sources": [
+    "McDavid2020"
+   ],
+   "reaction_ja": "外への通信や、使わせるための仕掛けを見ると使わなくなる",
+   "counter_ja": "外へ送らないことを書く。外への通信を最小にし、押しつけない"
+  },
+  {
+   "id": "P183",
+   "group": "T",
+   "title": {
+    "ja": "数字を合わせにいく人",
+    "en": "Tweaks inputs until the number passes",
+    "de": "Dreht an den Eingaben, bis die Zahl passt"
+   },
+   "weight": 3,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "判定を通る結果を出す",
+   "likely_issues": [
+    "K21",
+    "K26",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "guard",
+   "applies": [
+    {
+     "outputs_external": true
+    },
+    {
+     "regulated": [
+      "functional_safety",
+      "quality_mgmt"
+     ]
+    }
+   ],
+   "sources": [
+    "TenbrunselMessick2004"
+   ],
+   "reaction_ja": "「調整」と呼んで入力を少しずつ動かし、合格の数字にする",
+   "counter_ja": "入力の変更の記録。実測と仮定を分けて書き出し、合わせ込みの回数と範囲を残す"
+  },
+  {
+   "id": "P184",
+   "group": "T",
+   "title": {
+    "ja": "結果に頼り切る人",
+    "en": "Relies on the result without checking",
+    "de": "Verlässt sich blind auf das Ergebnis"
+   },
+   "weight": 2,
+   "years": "2 年",
+   "expertise": "novice",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "出た数字をそのまま図面と報告に使う",
+   "likely_issues": [
+    "K26",
+    "K13"
+   ],
+   "ux_role": false,
+   "stance": "guard",
+   "applies": [
+    {
+     "product": [
+      "cae_simulation",
+      "calculator",
+      "measurement",
+      "converter"
+     ]
+    }
+   ],
+   "sources": [
+    "Gibson2005"
+   ],
+   "reaction_ja": "使える範囲の外でも、出た数字をそのまま使う",
+   "counter_ja": "使える範囲の外は警告する。根拠の印を結果のその場に付ける"
+  },
+  {
+   "id": "P185",
+   "group": "T",
+   "title": {
+    "ja": "AI に結果や資料を貼り付ける人",
+    "en": "Pastes results and data into an AI chat",
+    "de": "Kopiert Ergebnisse und Daten in einen KI-Chat"
+   },
+   "weight": 2,
+   "years": "4 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "AI に要約や判断をさせて時間を短くする",
+   "likely_issues": [
+    "K19",
+    "K12"
+   ],
+   "ux_role": false,
+   "stance": "guard",
+   "applies": [
+    {
+     "ai_use_likely": true
+    },
+    {
+     "data": [
+      "confidential",
+      "personal"
+     ]
+    }
+   ],
+   "sources": [
+    "Doshi2024"
+   ],
+   "reaction_ja": "社内の結果を AI のチャットに貼り、要約や結論を作らせる",
+   "counter_ja": "社内のデータを外へ出さない注意を書き出しに付ける。外に出してよい形（作り値）を用意する"
+  },
+  {
+   "id": "P186",
+   "group": "T",
+   "title": {
+    "ja": "権限の外を見ようとする内部の人",
+    "en": "Insider looking beyond their access",
+    "de": "Innentäter, der über seine Rechte hinaus schaut"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "自分の担当ではない結果やデータを見る",
+   "likely_issues": [
+    "K19",
+    "K21"
+   ],
+   "ux_role": false,
+   "stance": "guard",
+   "applies": [
+    {
+     "shared": true,
+     "data": [
+      "confidential",
+      "personal"
+     ]
+    }
+   ],
+   "sources": [
+    "ISO27001",
+    "Szolnoki2014"
+   ],
+   "reaction_ja": "協力するふりをして、担当外の結果やデータを開く",
+   "counter_ja": "見られる範囲を役割で絞り、誰が開いたかを残す"
+  },
+  {
+   "id": "P187",
+   "group": "T",
+   "title": {
+    "ja": "誤って上書き・消してしまう人",
+    "en": "Overwrites or deletes by mistake",
+    "de": "Überschreibt oder löscht versehentlich"
+   },
+   "weight": 2,
+   "years": "3 年",
+   "expertise": "intermediate",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "急いで作業し、確かめずに保存や削除を押す",
+   "likely_issues": [
+    "K16",
+    "K2"
+   ],
+   "ux_role": false,
+   "stance": "guard",
+   "sources": [],
+   "reaction_ja": "急いで保存や削除を押し、前の結果を失う",
+   "counter_ja": "元に戻す。上書きの前に確かめる。自動で保存する"
+  },
+  {
+   "id": "P188",
+   "group": "T",
+   "title": {
+    "ja": "巨大・壊れたファイルを入れる人",
+    "en": "Feeds huge or broken files",
+    "de": "Lädt riesige oder defekte Dateien"
+   },
+   "weight": 1,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "手元のファイルをそのまま全部入れる",
+   "likely_issues": [
+    "K26",
+    "K14"
+   ],
+   "ux_role": false,
+   "stance": "guard",
+   "applies": [
+    {
+     "file_input": true
+    },
+    {
+     "product": [
+      "measurement",
+      "converter",
+      "cae_simulation"
+     ]
+    }
+   ],
+   "sources": [],
+   "reaction_ja": "大きすぎるファイルや形式違いのファイルを入れ、画面が固まる",
+   "counter_ja": "大きさと形式を先に確かめ、分かる言葉で知らせる。途中で止められる"
   }
  ]
 }
