@@ -14,3 +14,7 @@
 | Long computations time out | A test waits on a minute-long job and the runner gives up. | Use small example models, run long tasks alone, report timing separately. |
 | Counting text inside charts | Axis labels and legends inflate sentence counts. | Count prose (`p`, `li`, `dd`, field hints) only; measure charts separately. |
 | Treating weights as truth | Scores look precise. | Show the sensitivity check; weights are assumptions. |
+| Using the whole roster | 188 archetypes for an eight-person tool bury the real problems under irrelevant ones. | Answer the app profile first; review only the selected archetypes (`app_profile.md`). |
+| Silent defaults in the profile | An unanswered question quietly includes or excludes groups. | Unanswered keys never match; the report lists what answering would add. |
+| Resistance personas as labels | "P167 is like our section head" turns a test fixture into a judgement of a person. | Never map S and T personas to real people; they describe situations (`resistance.md`). |
+| Dismissing critics | Objections from a critic persona are filed as noise. | Treat each objection as a test case; dissent often aims to improve the group (Jetten & Hornsey 2014). |

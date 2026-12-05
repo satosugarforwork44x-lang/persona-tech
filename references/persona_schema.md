@@ -32,8 +32,13 @@ Keep three layers apart, as practitioners need them apart (Matthews et al. 2012)
 | `has_data` | Has their own input files at hand (`false`: must try with examples) | `false` |
 | `tasks` | Tasks they try, from the spec | `["find_tool", "load_example", "compute", "export"]` |
 | `expect` | What must and must not happen | `{"must": ["[result]"], "must_not": ["[error]"], "max_steps": 6}` |
+| `roster` | Roster archetype the persona was sampled from | `P166` |
+| `group` | Roster group (A–T) | `S` |
+| `stance` | `target`, `reviewer`, `persuade` (resists, must be answered) or `guard` (misuses; scored as risk) | `persuade` |
+| `likely_issues` | Issue codes the archetype is known to hit (from the roster) | `["K24", "K7"]` |
+| `context.hearing` / `vision` / `network` / `browser` | Facts copied from the archetype: `low`, `cvd`, `offline` / `slow`, `old` | `"network": "offline"` |
 
-Likely issues are **not** written by hand per persona: `scripts/score.py` derives them from the measured data and the persona's context (see `issues.md`).
+Issues are never written by hand per persona: `scripts/score.py` derives them from the measured data, the persona's context and the archetype's `likely_issues` (see `issues.md`). Which archetypes take part at all is decided first, from the app profile (`app_profile.md`).
 
 ## Edge personas to write by hand
 
@@ -50,6 +55,7 @@ The generator samples the middle. Add these by hand when they apply:
 - someone who runs a long computation and needs to stop it
 - auditor who asks where every number comes from
 - by product type: see `domains.md`
+- people who resist, criticise or misuse the product: groups S and T of the roster (`resistance.md`)
 
 ## Expectations
 

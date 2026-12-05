@@ -13,7 +13,9 @@ For each locale, width and route (and each tab, with --tabs) it records counts t
 scripts/score.py turns into issues (references/issues.md): inputs, buttons, tabs, disabled
 buttons without a reason, hover-only help, prose sentences and their length, katakana share,
 unexplained abbreviations, nearly empty screens, horizontal overflow, clipped labels,
-invisible keyboard focus. Requires: pip install playwright && playwright install chromium
+invisible keyboard focus, audio/video without captions (K23), file inputs, export controls,
+and every outside host the page contacts (K19, K20; ext_hosts per screen).
+Requires: pip install playwright && playwright install chromium
 """
 from __future__ import annotations
 
@@ -21,6 +23,7 @@ import argparse
 import asyncio
 import json
 from pathlib import Path
+from urllib.parse import urlparse
 
 MEASURE = r"""([sel, prose, tabsSel, badgeSel, glossary]) => {
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
@@ -56,6 +59,10 @@ MEASURE = r"""([sel, prose, tabsSel, badgeSel, glossary]) => {
     kata: jp ? +(kata / jp).toFixed(2) : null, abbr: abbr.slice(0, 40),
     badges: badgeSel ? root.querySelectorAll(badgeSel).length : null,
     nearly_empty: txt(root).replace(/\s+/g, '').length < 80 && !root.querySelector('canvas,svg,table,img'),
+    media: root.querySelectorAll('audio,video').length,
+    media_no_text: [...root.querySelectorAll('audio,video')].filter(m => !m.querySelector('track[kind=captions],track[kind=subtitles],track[kind=descriptions]') && !m.getAttribute('aria-describedby')).length,
+    file_inputs: root.querySelectorAll('input[type=file]').length,
+    downloads: [...root.querySelectorAll('a[download],button,a')].filter(e => vis(e) && (e.hasAttribute('download') || /export|download|csv|json|書き出|ダウンロード|保存|exportieren|herunterladen/i.test(txt(e)))).length,
   };
 }"""
 
@@ -91,6 +98,14 @@ async def scan(base: str, routes: list, locales: list[str], widths: list[int], s
                 page = await browser.new_page(locale=loc, viewport={"width": w, "height": 844 if w < 700 else 900})
                 errors: list[str] = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
+                ext: set[str] = set()
+                own = urlparse(base).netloc
+
+                def on_req(req, ext=ext, own=own):
+                    u = urlparse(req.url)
+                    if u.scheme in ("http", "https", "ws", "wss") and u.netloc and u.netloc != own:
+                        ext.add(f"{u.netloc} ({req.resource_type})")
+                page.on("request", on_req)
                 for r in routes:
                     r = {"name": r or "home", "path": r} if isinstance(r, str) else r
                     await page.goto(base + r.get("path", ""))
@@ -112,8 +127,9 @@ async def scan(base: str, routes: list, locales: list[str], widths: list[int], s
                             await t.click()
                             await page.wait_for_timeout(120)
                             rows.append({"state": f"tab:{name}", "results": res, **await page.evaluate(MEASURE, args), "focus_lost": await focus_lost(page, sel)})
-                    out["screens"][f"{loc}|{w}|{r['name']}"] = {"rows": rows, "errors": list(errors)}
+                    out["screens"][f"{loc}|{w}|{r['name']}"] = {"rows": rows, "errors": list(errors), "ext_hosts": sorted(ext)}
                     errors.clear()
+                    ext.clear()
                 await page.close()
         await browser.close()
     return out

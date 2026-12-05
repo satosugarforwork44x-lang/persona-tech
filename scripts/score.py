@@ -12,7 +12,8 @@ spec.json      optional; "score": {"thresholds": {...}} overrides the defaults b
 runs.json      optional; JSON written by run_tasks.py --json (task failures feed K11, K14, K18)
 
 Standard library only. Score of an issue = sum of the weights of the personas it affects
-(persona-weighted priority after Pruitt & Grudin 2003). This is an estimate, not a measurement:
+(persona-weighted priority after Pruitt & Grudin 2003), split into use (people the product
+serves or must persuade) and risk (guard personas who would exploit the issue). This is an estimate, not a measurement:
 the report starts with the assumptions table and ends with the limits.
 """
 from __future__ import annotations
@@ -36,6 +37,11 @@ NAMES = {
     "K13": "Unclear how far a result can be trusted", "K14": "Long computation cannot be stopped",
     "K15": "Keyboard focus invisible", "K16": "Delete cannot be undone",
     "K17": "Layout breaks with long words or zoom", "K18": "Decimal comma rejected or misread",
+    "K19": "Unclear where data goes and who can see it", "K20": "Breaks offline or in old browsers",
+    "K21": "Results cannot be reproduced from what is saved", "K22": "No machine-readable export or scripted path",
+    "K23": "Information only by sound or only by colour", "K24": "No mapping from the old way (tool, sheet, vendor)",
+    "K25": "Critique cannot be answered from the product", "K26": "Misuse and out-of-range input not guarded",
+    "K27": "Contributing back is costly or invisible",
 }
 
 
@@ -62,7 +68,18 @@ AFFECTS = {  # which personas an issue hurts (direction from references/expertis
     "K16": lambda p: True,
     "K17": lambda p: ctx(p, "lang") == "de" or ctx(p, "input") == "zoom200" or ctx(p, "device") == "phone",
     "K18": lambda p: ctx(p, "lang") == "de",
+    "K19": lambda p: p.get("stance") == "guard" or p.get("group") in ("N", "O") or ctx(p, "network") == "offline",
+    "K20": lambda p: ctx(p, "network") in ("offline", "slow") or ctx(p, "browser") == "old",
+    "K21": lambda p: p["expertise"] == "expert" or p.get("group") in ("K", "L", "N", "O") or p.get("motive") == "power",
+    "K22": lambda p: p.get("group") == "M",
+    "K23": lambda p: ctx(p, "hearing") == "low" or ctx(p, "vision") == "cvd" or ctx(p, "input") == "screen_reader",
+    "K24": lambda p: p.get("group") == "I",
+    "K25": lambda p: p["expertise"] == "expert" and p.get("motive") == "power",
+    "K26": lambda p: p.get("stance") == "guard" or p["expertise"] == "novice",
+    "K27": lambda p: False,
 }
+# A persona is also affected when its roster archetype lists the code in likely_issues (examples/roster.json).
+STANCE_RISK = ("guard",)   # guard personas exploit an issue: their weight is reported as risk, not as use
 HALF = {"K7": lambda p: p["expertise"] == "expert", "K16": lambda p: p["expertise"] == "novice"}
 
 
@@ -114,6 +131,17 @@ def detect(scan: dict, th: dict) -> dict[str, dict]:
     hits, loc = where(lambda r: r["overflow_x"] or r["clipped"])
     if hits:
         add("K17", f"overflow or clipped labels on {len(hits)} screens", loc)
+    hosts = sorted({h for s in scan["screens"].values() for h in s.get("ext_hosts", [])})
+    if hosts:
+        add("K19", f"contacts {len(hosts)} outside hosts: {', '.join(hosts[:6])}")
+        need = [h for h in hosts if any(t in h for t in ("(script)", "(stylesheet)", "(font)", "(fetch)", "(xhr)"))]
+        if need:
+            add("K20", f"needs outside resources to work offline: {', '.join(need[:6])}")
+    hits, loc = where(lambda r: r.get("media_no_text", 0) > 0)
+    if hits:
+        add("K23", f"{sum(r['media_no_text'] for _, r in hits)} audio/video elements without captions on {len(hits)} screens", loc)
+    if rows and "downloads" in rows[0][1] and not any(r.get("downloads", 0) for _, r in rows):
+        add("K22", "no export or download control found on any measured screen")
     return found
 
 
@@ -130,10 +158,14 @@ def main() -> None:
     scan = json.loads(a.scan.read_text(encoding="utf-8"))
     th = {**THRESH, **(json.loads(a.spec.read_text(encoding="utf-8")).get("score", {}).get("thresholds", {}) if a.spec else {})}
     found = detect(scan, th)
+    checked_ok: set[str] = set()
     if a.facts:
         for code, f in json.loads(a.facts.read_text(encoding="utf-8")).items():
             if f.get("hit"):
                 found[code] = {"evidence": f.get("evidence", "static check"), "locales": f.get("locales")}
+            elif f.get("hit") is False:   # checked by hand: not a problem (overrides an automatic finding)
+                found.pop(code, None)
+                checked_ok.add(code)
     if a.runs:
         for r in json.loads(a.runs.read_text(encoding="utf-8")):
             if not r["ok"] and r.get("issue"):
@@ -145,10 +177,12 @@ def main() -> None:
         for p in users:
             if f["locales"] and not any(ctx(p, "lang") == l.split("-")[0] for l in f["locales"]):
                 continue
-            if AFFECTS.get(code, lambda p: True)(p):
+            if code in p.get("likely_issues", []) or AFFECTS.get(code, lambda p: True)(p):
                 hit.append(p)
-        score = sum(p.get("weight", 2) * (0.5 if HALF.get(code, lambda p: False)(p) else 1) for p in hit)
-        rows.append((score, code, f, hit))
+        w = lambda p: p.get("weight", 2) * (0.5 if HALF.get(code, lambda p: False)(p) else 1)
+        use = sum(w(p) for p in hit if p.get("stance") not in STANCE_RISK)
+        risk = sum(w(p) for p in hit if p.get("stance") in STANCE_RISK)
+        rows.append((use + risk, code, f, hit, use, risk))
     rows.sort(key=lambda x: -x[0])
 
     L = ["# Persona-weighted issues (estimate, not measurement)", "",
@@ -156,19 +190,23 @@ def main() -> None:
     for k, v in th.items():
         L.append(f"| threshold `{k}` | {v} | assumption (references/issues.md) |")
     L += ["| weights | primary 3, secondary 2, peripheral 1 | assumption (Pruitt & Grudin 2003 method) |",
-          "| who is affected | rules in `AFFECTS` | direction from references; sizes are assumptions |", "",
+          "| who is affected | rules in `AFFECTS`, plus the archetype's `likely_issues` | direction from references; sizes are assumptions |",
+          "| use / risk | `guard` personas (misuse, group T) count as risk; all others as use | assumption (references/resistance.md) |", "",
           "## Measured", "", f"{len(scan['screens'])} screen / locale / width combinations, "
           f"{sum(len(s['rows']) for s in scan['screens'].values())} states, {len(users)} personas.", "",
-          "## Issues", "", "| Code | Issue | Personas | Score | Evidence |", "|---|---|---|---|---|"]
-    for score, code, f, hit in rows:
-        L.append(f"| {code} | {NAMES.get(code, code)} | {len(hit)} | {score:g} | {f['evidence']} |")
+          "## Issues", "", "| Code | Issue | Personas | Score | Use | Risk | Evidence |", "|---|---|---|---|---|---|---|"]
+    for score, code, f, hit, use, risk in rows:
+        L.append(f"| {code} | {NAMES.get(code, code)} | {len(hit)} | {score:g} | {use:g} | {risk:g} | {f['evidence']} |")
     if not rows:
-        L.append("| — | none above the thresholds | | | |")
-    passed = [c for c in ("K1", "K3", "K4", "K5", "K6", "K8", "K9", "K10", "K15", "K17") if c not in found]
+        L.append("| — | none above the thresholds | | | | | |")
+    auto = ["K1", "K3", "K4", "K5", "K6", "K8", "K9", "K10", "K15", "K17", "K19", "K20", "K23"]
+    if any("downloads" in r for s in scan["screens"].values() for r in s["rows"]):
+        auto.append("K22")
+    passed = [c for c in auto if c not in found] + sorted(c for c in checked_ok if c not in auto)
     L += ["", "## Passed (measured, below threshold)", "", ", ".join(f"{c} {NAMES[c]}" for c in passed) or "—", "",
           "## Most affected personas", "", "| Persona | Role | Weight | Issues |", "|---|---|---|---|"]
     per = collections.defaultdict(list)
-    for _, code, _, hit in rows:
+    for _, code, _, hit, *_ in rows:
         for p in hit:
             per[p["id"]].append(code)
     byid = {p["id"]: p for p in users}
@@ -178,7 +216,8 @@ def main() -> None:
     L += ["", "## Limits", "",
           "- Personas are hypotheses, not real users (Matthews et al. 2012). Confirm with 3–5 real users doing the same tasks before and after a fix.",
           "- Only the screens and tabs listed in scan.json were measured; states after computations need routes or an adapter.",
-          "- Scores depend on weights and thresholds; run the sensitivity check in references/assumptions.md."]
+          "- Scores depend on weights and thresholds; run the sensitivity check in references/assumptions.md.",
+          "- Resistance and misuse personas (groups S, T) are analogies from social-dilemma research, not observed users; never map them to real colleagues."]
     a.out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"{len(rows)} issues -> {a.out}")
 

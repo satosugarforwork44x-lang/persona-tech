@@ -2,6 +2,8 @@
 
 `scripts/score.py` turns measured data into issues and assigns each issue to the personas it affects. Score of an issue = sum of the weights of affected personas (a persona-weighted priority, after Pruitt & Grudin 2003). Thresholds are **assumptions**; change them in the spec (`score.thresholds`).
 
+A persona is affected when the rule in the last column holds **or** its roster archetype lists the code in `likely_issues`. Scores are split into **use** (people served, reviewers, people to persuade) and **risk** (`guard` personas from group T who would exploit the issue; `references/resistance.md`). In `facts.json`, `"hit": false` records a hand check that found no problem; it removes an automatic finding and lists the code as passed.
+
 | Code | Issue | Measured by (`ux_scan.py` field) | Default threshold (assumption) | Affects |
 |---|---|---|---|---|
 | K1 | Screen is empty without the user's own data | `nearly_empty` | any screen | `has_data: false`, novices, UX roles |
@@ -22,5 +24,14 @@
 | K16 | Delete or remove cannot be undone | static count of remove buttons vs undo | no undo | everyone (weight halved for novices who avoid deleting) |
 | K17 | Layout breaks with long words (German) or 200 % zoom | `overflow_x`, `clipped` | > 0 | `de`, `zoom200`, phone |
 | K18 | Decimal comma rejected or misread | `run_tasks.py` with `1,5` in `de` | wrong value or error | `de` locale users |
+| K19 | Unclear where data goes and who can see it | `ext_hosts` (outside hosts contacted); facts for sharing and access | any outside host, or no statement | governance (N, O), guard personas, offline users |
+| K20 | Breaks offline or in old browsers | `ext_hosts` of type script / stylesheet / font / fetch; facts from a run with the network cut | any needed outside resource | `network` offline or slow, `browser` old |
+| K21 | Results cannot be reproduced from what is saved | facts / `run_tasks.py` (re-run from a saved result) | version, inputs or settings missing | experts, students and professors (K, L), governance, power motive |
+| K22 | No machine-readable export or scripted path | `downloads` (export controls) on all screens; facts | none found | IT and data (M) |
+| K23 | Information only by sound or only by colour | `media_no_text` (audio / video without captions); facts for colour-only legends | > 0 | `hearing` low, `vision` cvd, screen reader |
+| K24 | No mapping from the old way (tool, sheet, vendor) | facts / `run_tasks.py` (same example in old and new tool) | different answer or no mapping | mid-career hires (I), legacy comparers, threatened departments |
+| K25 | Critique cannot be answered from the product | facts: validation, limits, known differences, a place to object | any missing | critics, outside critics, experts with power motive, professors |
+| K26 | Misuse and out-of-range input not guarded | `run_tasks.py` with out-of-range or nonsense values; facts for edit logs | accepted silently | guard personas, novices |
+| K27 | Contributing back is costly or invisible | facts: steps to contribute to a shared library, credit shown | > 3 steps or no credit | free riders, suckers, loafers, know-how holders, conditional cooperators |
 
 Always also report what passed (zero counts), so the next round can show what improved.

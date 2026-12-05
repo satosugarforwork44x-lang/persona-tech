@@ -10,11 +10,12 @@ Er hat dieselbe Form wie der Schwester-Skill [persona-validation](https://github
 
 | Schritt | Inhalt |
 |---|---|
+| App-Profil erfassen und Personas auswählen | 21 Fragen (Japanisch, Englisch, Deutsch) beantworten; nur die passenden der 188 Personas werden ausgewählt. Der Bericht nennt, was weggelassen wurde und was weitere Antworten hinzufügen würden. Ein Werkzeug nur für Konstrukteure erhält 51, ein regulierter Kundendienst 133 (die vier Beispielprofile) |
 | Personas erstellen | Rolle und Gewicht, Fachkompetenz, Vertrautheit mit diesem Werkzeug, Entwicklungsphase (sechs Phasen), Motiv (Leistung, Einfluss, Zugehörigkeit), Sprache (Japanisch, Englisch, Deutsch), Gerät und Breite, Eingabeart (Maus, nur Tastatur, Screenreader, 200 % Zoom), eigene Daten vorhanden oder nicht |
 | Bildschirme messen | Anzahl der Felder, Schaltflächen und Reiter, deaktivierte Elemente ohne Begründung, Hilfe nur per Mauszeiger, Satzlänge, Katakana-Anteil, unerklärte Abkürzungen, leere Bildschirme, Überlauf und abgeschnittene Beschriftungen, Tastaturfokus (3 Sprachen × 2 Breiten) |
 | Aufgaben im echten Produkt durchspielen | Jede Persona arbeitet so, wie sie es täte (Sprache, deutsches Dezimalkomma, eigene Daten oder Beispiel), und die Erwartungen werden geprüft |
-| Priorisieren | Für jedes Problem (K1–K18): betroffene Personas und die Summe ihrer Gewichte (Punktzahl). Annahmentabelle zuerst; bestandene Prüfungen und Grenzen werden mit berichtet |
-| Vorlage mit 100 Personas | Konstruktion, Berechnung, Versuch, Werkstoffe, Elektrik, Management, UX und Randkontexte; Bezeichnungen auf Japanisch, Englisch und Deutsch |
+| Priorisieren | Für jedes Problem (K1–K27): betroffene Personas und die Summe ihrer Gewichte (Punktzahl), getrennt nach Nutzung und Missbrauchsrisiko. Annahmentabelle zuerst; bestandene Prüfungen und Grenzen werden mit berichtet |
+| Vorlage mit 188 Personas | Konstruktion, Berechnung, Versuch, Werkstoffe, Elektrik, Management, UX und Randkontexte, dazu Quereinsteiger, Fachexperten, Studierende, Professoren, IT und Daten, Governance, Recht, Fertigung, Kunden, Arbeitssituation und Körper, Reaktionen und Widerstand (Kritiker, Vergleich mit dem Altsystem, Trittbrettfahrer …) und Fehlgebrauch (Eingaben drehen, bis die Prüfung passt, Ergebnisse in eine KI kopieren …); Bezeichnungen auf Japanisch, Englisch und Deutsch |
 
 ## Grundsätze
 
@@ -22,6 +23,8 @@ Er hat dieselbe Form wie der Schwester-Skill [persona-validation](https://github
 - **Zuerst gemessene Fakten, dann Personas.** Kein Problem wird allein aus der Meinung einer Persona abgeleitet (Matthews et al. 2012).
 - Ingenieurinnen und Ingenieure unterscheiden sich auch innerhalb einer Berufsbezeichnung (Ferguson et al. 2017). Personas unterscheiden sich nach Fachkompetenz, Entwicklungsphase, Motiv und Sprache statt nach Persönlichkeit.
 - Jede Zahl hat eine Quelle; alles ohne Quelle wird als Annahme gekennzeichnet. Auch Gewichte und Schwellenwerte sind Annahmen.
+- **Nicht alle auf einmal.** Zuerst das App-Profil erfassen, dann nur mit den passenden Personas prüfen (`references/app_profile.md`).
+- Personas für Reaktionen, Widerstand und Fehlgebrauch sind Analogien aus der Forschung zu sozialen Dilemmata. Sie werden nie realen Kolleginnen und Kollegen zugeordnet; Kritik wird zuerst als Testfall behandelt (`references/resistance.md`).
 - Keine Persona beruht auf einer realen Person (man selbst, Kolleginnen und Kollegen, Kunden, Zulieferer). Echte interne Daten gehören nicht in Tests, Bildschirmfotos oder Berichte.
 
 ## Verwendung
@@ -37,12 +40,13 @@ cd examples && ./selftest.sh        # alles mit der Demo durchspielen (Berichte 
 
 Für das eigene Produkt:
 
-1. Die passendste Vorlage in `examples/presets/` wählen und `spec.json` schreiben (Rollen, Anteile, Sprachen, Geräte, Aufgaben, Erwartungen; `"roster": "P001"` nutzt die Vorlage mit 100 Personas)
-2. `python3 scripts/make_personas.py spec.json --edge edge.json -o personas.json`
-3. `python3 scripts/ux_scan.py --base URL --routes-file routes.json --locale ja-JP --locale en-US --locale de-DE --tabs -o scan.json`
-4. `adapter.py` für das eigene Produkt schreiben (`examples/adapter_demo.py` ist das Muster)
-5. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md`
-6. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json -o SCORE.md`
+1. App-Profil erfassen: Fragen mit `python3 scripts/profile_app.py --questions --lang de` ansehen und `profile.json` schreiben (Muster in `examples/profiles/`)
+2. `python3 scripts/profile_app.py profile.json -o selection.json --md SELECTION.md --spec spec.json` (wer passt, und ein Spec-Gerüst)
+3. Aufgaben und Erwartungen aus der passendsten Vorlage in `examples/presets/` in `spec.json` ergänzen, dann `python3 scripts/make_personas.py spec.json --edge edge.json -o personas.json`
+4. `python3 scripts/ux_scan.py --base URL --routes-file routes.json --locale ja-JP --locale en-US --locale de-DE --tabs -o scan.json`
+5. `adapter.py` für das eigene Produkt schreiben (`examples/adapter_demo.py` ist das Muster)
+6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md`
+7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json -o SCORE.md`
 
 ## Inhalt
 
@@ -50,8 +54,10 @@ Für das eigene Produkt:
 |---|---|
 | `SKILL.md` | Vorgehen und Regeln |
 | `references/persona_schema.md` | Felder einer Persona (Ebenen Rolle, Persona, Messdaten); von Hand zu schreibende Rand-Personas |
-| `references/roster.md` | 100 Personas (Japanisch, Englisch, Deutsch) |
-| `references/issues.md` | Problemcodes K1–K18, Messung, Schwellenwerte, Betroffene |
+| `references/app_profile.md` | Fragen zum App-Profil (Japanisch, Englisch, Deutsch) und die Regeln, nach denen Personas ausgewählt werden |
+| `references/roster.md` | 188 Personas (Japanisch, Englisch, Deutsch) |
+| `references/resistance.md` | Personas für Reaktionen, Widerstand und Fehlgebrauch, die zugrunde liegende Forschung zu sozialen Dilemmata und was das Produkt braucht |
+| `references/issues.md` | Problemcodes K1–K27, Messung, Schwellenwerte, Betroffene |
 | `references/expertise.md` | Fachkompetenz, Entwicklungsphase, Motiv, Vielfalt der Ingenieure |
 | `references/language.md` | Japanisch, Englisch und Deutsch: Lesegeschwindigkeit, Lesbarkeit, Dezimaltrennzeichen, lange Komposita |
 | `references/domains.md` | Ausgangspunkte je Produkttyp (CAE, Rechner, Messung, Konverter, Dashboard, Dokumentation, Ablauf, Versuchsplanung) |
@@ -59,8 +65,9 @@ Für das eigene Produkt:
 | `references/pitfalls.md` | Stolpersteine (Sprache des Headless-Browsers, Dezimalkomma, verborgene Reiter, echte Daten in Tests u. a.) |
 | `references/report.md` | Vorlage für Bericht und ToDo |
 | `references/bibliography.md` | Literatur (PDFs aus urheberrechtlichen Gründen nicht enthalten) |
-| `scripts/` | Erzeugen, Messen, Aufgaben, Punktzahl (Python; Erzeugung und Punktzahl nur mit der Standardbibliothek) |
-| `examples/roster.json` | Die 100 Personas, maschinenlesbar |
+| `scripts/` | Auswählen, Erzeugen, Messen, Aufgaben, Punktzahl (Python; Auswahl, Erzeugung und Punktzahl nur mit der Standardbibliothek) |
+| `examples/roster.json` | Die 188 Personas, maschinenlesbar (mit Anwendungsbedingungen, Haltung, Reaktion und Gegenmaßnahme) |
+| `examples/profiles/` | Vier Beispiel-App-Profile (nur Konstrukteure bis regulierter Kundendienst) |
 | `examples/presets/` | Vorlagen für die acht Produkttypen |
 | `examples/` | Eine kleine dreisprachige Demo (ein Rechner für die Durchbiegung eines Kragbalkens mit zwei absichtlichen Schwächen), Spezifikation, Adapter, Bildschirmliste, von Hand geprüfte Fakten, Rand-Personas und ein Selbsttest |
 
