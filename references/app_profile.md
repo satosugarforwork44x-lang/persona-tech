@@ -36,7 +36,7 @@ python3 scripts/make_personas.py spec.json -o personas.json     # then add tasks
 | `hiring` | 新しく加わる人 | Who joins | Wer kommt neu dazu | mid_career, students |
 | `review` | 追加で見る目 | Extra review lenses | Zusätzliche Perspektiven | ux, governance |
 
-`include` and `exclude` (lists of roster ids) override the rules. Unanswered keys never match: the report lists the archetypes they would add, so the owner sees the cost of not answering. `--from-scan` suggests answers (languages, sound, file inputs, outside hosts, missing export control) and prints them; it never applies them.
+`include` and `exclude` (lists of roster ids) override the rules. `users` is accepted as another name for `audience`. Unanswered keys never match: the report lists the archetypes they would add, so the owner sees the cost of not answering. `--from-scan` suggests answers (languages, sound, file inputs, outside hosts, missing export control) and prints them; it never applies them.
 
 ## Rules (assumptions)
 

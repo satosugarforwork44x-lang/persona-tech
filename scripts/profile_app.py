@@ -75,6 +75,7 @@ QUESTIONS = {
     "review": ("list", ["ux", "governance"], "どの目でも見ますか（UX の専門家、ガバナンス）", "Extra review lenses (UX experts, governance)?",
                "Zusätzliche Prüfperspektiven (UX, Governance)?"),
 }
+ALIASES = {"users": "audience"}   # alternative key names accepted in profile.json
 CHECKS = {  # how to check codes that need a hand or task check (references/issues.md)
     "K2": "close and reopen mid-task; is the work still there or are you warned?",
     "K12": "open an export: version, inputs, assumptions and sources present?",
@@ -250,6 +251,9 @@ def main() -> None:
     if not a.profile:
         ap.error("profile.json is required (or use --questions / --template)")
     prof = json.loads(a.profile.read_text(encoding="utf-8"))
+    for alias, key in ALIASES.items():   # e.g. "users" for "audience"
+        if alias in prof and key not in prof:
+            prof[key] = prof.pop(alias)
     bad = [f"{k}={v}" for k, v in prof.items() if k in QUESTIONS and QUESTIONS[k][1] and v is not None
            and any(x not in QUESTIONS[k][1] for x in (v if isinstance(v, list) else [v]))]
     if bad:
