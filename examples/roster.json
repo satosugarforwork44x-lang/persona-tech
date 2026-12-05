@@ -1,0 +1,2227 @@
+{
+ "note": "Generic roster of 100 archetypes for technical sites and apps. Weights, stages and likely issues are starting assumptions; adapt to your domain. Not based on real people.",
+ "groups": {
+  "A": {
+   "ja": "設計",
+   "en": "Design engineering",
+   "de": "Konstruktion"
+  },
+  "B": {
+   "ja": "解析・シミュレーション",
+   "en": "Analysis and simulation",
+   "de": "Berechnung und Simulation"
+  },
+  "C": {
+   "ja": "試験・評価・品質",
+   "en": "Test, evaluation and quality",
+   "de": "Versuch, Prüfung und Qualität"
+  },
+  "D": {
+   "ja": "材料・機構",
+   "en": "Materials and mechanics",
+   "de": "Werkstoffe und Mechanik"
+  },
+  "E": {
+   "ja": "電気・ソフト・システム",
+   "en": "Electrical, software and systems",
+   "de": "Elektrik, Software und Systeme"
+  },
+  "F": {
+   "ja": "管理・企画・調達・営業",
+   "en": "Management, planning, purchasing, sales",
+   "de": "Management, Planung, Einkauf, Vertrieb"
+  },
+  "G": {
+   "ja": "UX・UI・アクセシビリティ・情報設計",
+   "en": "UX, UI, accessibility, information design",
+   "de": "UX, UI, Barrierefreiheit, Informationsdesign"
+  },
+  "H": {
+   "ja": "周辺（言葉・環境・立場）",
+   "en": "Edge contexts (language, setting, position)",
+   "de": "Randkontexte (Sprache, Umgebung, Position)"
+  }
+ },
+ "personas": [
+  {
+   "id": "P001",
+   "group": "A",
+   "title": {
+    "ja": "設計・新人（機械系卒）",
+    "en": "Design engineer, new (mechanical graduate)",
+    "de": "Konstrukteur, neu (Maschinenbau-Absolvent)"
+   },
+   "weight": 3,
+   "years": "0.5 年",
+   "expertise": "novice",
+   "stage": [
+    3,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "先輩に見せられる案を作る",
+   "likely_issues": [
+    "K1",
+    "K8",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P002",
+   "group": "A",
+   "title": {
+    "ja": "設計・新人（電気系卒）",
+    "en": "Design engineer, new (electrical graduate)",
+    "de": "Konstrukteur, neu (Elektrotechnik-Absolvent)"
+   },
+   "weight": 3,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    3,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "用語の意味を確かめながら見積もる",
+   "likely_issues": [
+    "K8",
+    "K9",
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P003",
+   "group": "A",
+   "title": {
+    "ja": "設計・新人（他分野から異動）",
+    "en": "Design engineer, new (moved from another field)",
+    "de": "Konstrukteur, neu (aus anderem Fachgebiet)"
+   },
+   "weight": 3,
+   "years": "0.3 年",
+   "expertise": "novice",
+   "stage": [
+    2,
+    3
+   ],
+   "motive": "achievement",
+   "goal_ja": "前の分野の知識を活かす",
+   "likely_issues": [
+    "K8",
+    "K1"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P004",
+   "group": "A",
+   "title": {
+    "ja": "設計・新人（中途、他業界）",
+    "en": "Design engineer, new (mid-career, other industry)",
+    "de": "Konstrukteur, neu (Quereinsteiger, andere Branche)"
+   },
+   "weight": 3,
+   "years": "0.5 年",
+   "expertise": "novice",
+   "stage": [
+    3
+   ],
+   "motive": "affiliation",
+   "goal_ja": "社内の言葉と入力の欄に慣れる",
+   "likely_issues": [
+    "K8",
+    "K9",
+    "K10"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P005",
+   "group": "A",
+   "title": {
+    "ja": "設計・新人（院卒、解析経験あり）",
+    "en": "Design engineer, new (master's, simulation background)",
+    "de": "Konstrukteur, neu (Master, Simulationserfahrung)"
+   },
+   "weight": 3,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "計算の確かさを知る",
+   "likely_issues": [
+    "K13",
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P006",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（主力製品）",
+    "en": "Design engineer, mid-level (core product)",
+    "de": "Konstrukteur, erfahren (Kernprodukt)"
+   },
+   "weight": 3,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "実測を土台に変更案を比べる",
+   "likely_issues": [
+    "K6",
+    "K7"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P007",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（派生製品）",
+    "en": "Design engineer, mid-level (product variants)",
+    "de": "Konstrukteur, erfahren (Varianten)"
+   },
+   "weight": 3,
+   "years": "4 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "組み合わせを素早く比べる",
+   "likely_issues": [
+    "K5",
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P008",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（周辺部品）",
+    "en": "Design engineer, mid-level (peripheral parts)",
+    "de": "Konstrukteur, erfahren (Anbauteile)"
+   },
+   "weight": 3,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "部品の影響を数字で示す",
+   "likely_issues": [
+    "K10",
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P009",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（統合）",
+    "en": "Design engineer, mid-level (integration)",
+    "de": "Konstrukteur, erfahren (Integration)"
+   },
+   "weight": 3,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "レビューで理由を説明する",
+   "likely_issues": [
+    "K1",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P010",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（取付・実装）",
+    "en": "Design engineer, mid-level (mounting, installation)",
+    "de": "Konstrukteur, erfahren (Einbau, Montage)"
+   },
+   "weight": 3,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "取付の条件での変化を見込む",
+   "likely_issues": [
+    "K5",
+    "K2"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P011",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（量産変更）",
+    "en": "Design engineer, mid-level (series changes)",
+    "de": "Konstrukteur, erfahren (Serienänderungen)"
+   },
+   "weight": 3,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "変更の影響を短時間で出す",
+   "likely_issues": [
+    "K2",
+    "K7"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P012",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（専門の部位担当）",
+    "en": "Design engineer, mid-level (specialist subsystem)",
+    "de": "Konstrukteur, erfahren (Spezial-Baugruppe)"
+   },
+   "weight": 3,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "担当部位の案を比べる",
+   "likely_issues": [
+    "K6",
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P013",
+   "group": "A",
+   "title": {
+    "ja": "設計・中堅（測定データの解析）",
+    "en": "Design engineer, mid-level (measurement analysis)",
+    "de": "Konstrukteur, erfahren (Messdatenanalyse)"
+   },
+   "weight": 3,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "原因と改善余地を示す",
+   "likely_issues": [
+    "K9",
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P014",
+   "group": "A",
+   "title": {
+    "ja": "設計・リーダー（見積もり窓口）",
+    "en": "Design lead (quotation contact)",
+    "de": "Entwicklungsleiter (Angebotsphase)"
+   },
+   "weight": 3,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    1,
+    3
+   ],
+   "motive": "power",
+   "goal_ja": "客先の要求から案を素早く固める",
+   "likely_issues": [
+    "K2",
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P015",
+   "group": "A",
+   "title": {
+    "ja": "設計・リーダー（設計審査の議長）",
+    "en": "Design lead (design review chair)",
+    "de": "Entwicklungsleiter (Vorsitz Design-Review)"
+   },
+   "weight": 3,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "根拠と確かさを見極める",
+   "likely_issues": [
+    "K13",
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P016",
+   "group": "A",
+   "title": {
+    "ja": "設計・リーダー（後進の育成）",
+    "en": "Design lead (mentoring juniors)",
+    "de": "Entwicklungsleiter (Einarbeitung Junioren)"
+   },
+   "weight": 3,
+   "years": "14 年",
+   "expertise": "expert",
+   "stage": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "motive": "affiliation",
+   "goal_ja": "新人に流れを教える",
+   "likely_issues": [
+    "K1",
+    "K8",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P017",
+   "group": "A",
+   "title": {
+    "ja": "設計・主任（標準化）",
+    "en": "Principal engineer (standardisation)",
+    "de": "Leitender Ingenieur (Standardisierung)"
+   },
+   "weight": 2,
+   "years": "18 年",
+   "expertise": "expert",
+   "stage": [
+    3,
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "書き方・基準をそろえる",
+   "likely_issues": [
+    "K7",
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P018",
+   "group": "A",
+   "title": {
+    "ja": "設計・材料出身",
+    "en": "Design engineer from materials",
+    "de": "Konstrukteur mit Werkstoffhintergrund"
+   },
+   "weight": 3,
+   "years": "0.5 年",
+   "expertise": "novice",
+   "stage": [
+    2,
+    3,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "物理の根拠から決める",
+   "likely_issues": [
+    "K13",
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P019",
+   "group": "A",
+   "title": {
+    "ja": "設計・樹脂出身",
+    "en": "Design engineer from plastics",
+    "de": "Konstrukteur mit Kunststoffhintergrund"
+   },
+   "weight": 3,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "強さを先に見る",
+   "likely_issues": [
+    "K1",
+    "K14"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P020",
+   "group": "A",
+   "title": {
+    "ja": "設計・金属出身",
+    "en": "Design engineer from metals",
+    "de": "Konstrukteur mit Metallhintergrund"
+   },
+   "weight": 3,
+   "years": "2 年",
+   "expertise": "intermediate",
+   "stage": [
+    4
+   ],
+   "motive": "achievement",
+   "goal_ja": "材料の等級を比べる",
+   "likely_issues": [
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P021",
+   "group": "B",
+   "title": {
+    "ja": "解析・構造（他ソフト常用）",
+    "en": "Structural analyst (uses other FE software)",
+    "de": "Strukturberechner (nutzt andere FE-Software)"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "手元の解析と照らす",
+   "likely_issues": [
+    "K13",
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P022",
+   "group": "B",
+   "title": {
+    "ja": "解析・電磁場",
+    "en": "Electromagnetic analyst",
+    "de": "Elektromagnetik-Berechner"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "専用ソフトと比べる",
+   "likely_issues": [
+    "K13",
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P023",
+   "group": "B",
+   "title": {
+    "ja": "解析・流体／音響",
+    "en": "Fluid / acoustic analyst",
+    "de": "Strömungs- / Akustikberechner"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "3 次元の結果を確かめる",
+   "likely_issues": [
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P024",
+   "group": "B",
+   "title": {
+    "ja": "解析・新人",
+    "en": "Analyst, new",
+    "de": "Berechner, neu"
+   },
+   "weight": 2,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "メッシュの粗さの影響を知る",
+   "likely_issues": [
+    "K4",
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P025",
+   "group": "B",
+   "title": {
+    "ja": "解析・測定データ専任",
+    "en": "Measurement data specialist",
+    "de": "Messdaten-Spezialist"
+   },
+   "weight": 2,
+   "years": "11 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "測定器の値の扱いを確かめる",
+   "likely_issues": [
+    "K8",
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P026",
+   "group": "B",
+   "title": {
+    "ja": "解析・信号処理",
+    "en": "Signal processing engineer",
+    "de": "Signalverarbeitungs-Ingenieur"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "案を早く出す",
+   "likely_issues": [
+    "K1",
+    "K7"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P027",
+   "group": "B",
+   "title": {
+    "ja": "解析・使用環境（現場条件）",
+    "en": "Field conditions analyst",
+    "de": "Analyst für Einsatzbedingungen"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "実際の使われ方へつなぐ",
+   "likely_issues": [
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P028",
+   "group": "B",
+   "title": {
+    "ja": "解析・振動騒音",
+    "en": "NVH engineer",
+    "de": "NVH-Ingenieur"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "共振と異音を調べる",
+   "likely_issues": [
+    "K5",
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P029",
+   "group": "B",
+   "title": {
+    "ja": "解析・先行開発",
+    "en": "Advanced development engineer",
+    "de": "Ingenieur Vorentwicklung"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    1,
+    4
+   ],
+   "motive": "achievement",
+   "goal_ja": "新しい構造の当たりをつける",
+   "likely_issues": [
+    "K1",
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P030",
+   "group": "B",
+   "title": {
+    "ja": "解析・計算の速さ担当",
+    "en": "Compute performance engineer",
+    "de": "Ingenieur Rechenleistung"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "長い計算を止め・やり直す",
+   "likely_issues": [
+    "K14",
+    "K2"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P031",
+   "group": "B",
+   "title": {
+    "ja": "解析・相関の検証",
+    "en": "Correlation engineer (test vs simulation)",
+    "de": "Korrelationsingenieur (Versuch vs. Simulation)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "実測との相関を記録する",
+   "likely_issues": [
+    "K12",
+    "K2"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P032",
+   "group": "B",
+   "title": {
+    "ja": "解析・規格（試験方法）",
+    "en": "Standards engineer (test methods)",
+    "de": "Normen-Ingenieur (Prüfverfahren)"
+   },
+   "weight": 2,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [
+    3
+   ],
+   "motive": "power",
+   "goal_ja": "条件の書き方をそろえる",
+   "likely_issues": [
+    "K8",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P033",
+   "group": "C",
+   "title": {
+    "ja": "試験・技術員",
+    "en": "Test technician",
+    "de": "Versuchstechniker"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "測ったファイルをすぐ読ませる",
+   "likely_issues": [
+    "K1",
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P034",
+   "group": "C",
+   "title": {
+    "ja": "試験・専用測定器の担当",
+    "en": "Dedicated instrument operator",
+    "de": "Bediener Spezialmessgerät"
+   },
+   "weight": 2,
+   "years": "4 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "決まった書式で書き出す",
+   "likely_issues": [
+    "K9",
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P035",
+   "group": "C",
+   "title": {
+    "ja": "試験・環境（温度・湿度）",
+    "en": "Environmental test engineer",
+    "de": "Umweltprüf-Ingenieur"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "温度での変化を見込む",
+   "likely_issues": [
+    "K13",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P036",
+   "group": "C",
+   "title": {
+    "ja": "試験・耐久（経時）",
+    "en": "Durability test engineer",
+    "de": "Dauerlauf-Ingenieur"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "劣化を説明する",
+   "likely_issues": [
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P037",
+   "group": "C",
+   "title": {
+    "ja": "品質・監査対応",
+    "en": "Quality engineer (audits)",
+    "de": "Qualitätsingenieur (Audits)"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    5,
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "根拠の出典を示す",
+   "likely_issues": [
+    "K13",
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P038",
+   "group": "C",
+   "title": {
+    "ja": "品質・提出書類",
+    "en": "Quality engineer (submission documents)",
+    "de": "Qualitätsingenieur (Bemusterungsunterlagen)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "affiliation",
+   "goal_ja": "書き出しを書類に貼る",
+   "likely_issues": [
+    "K12",
+    "K2"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P039",
+   "group": "C",
+   "title": {
+    "ja": "品質・不具合解析",
+    "en": "Failure analysis engineer",
+    "de": "Schadensanalyse-Ingenieur"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "原因を絞る",
+   "likely_issues": [
+    "K5",
+    "K10"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P040",
+   "group": "C",
+   "title": {
+    "ja": "試験・ライン検査",
+    "en": "Line inspector",
+    "de": "Prüfer Fertigungslinie"
+   },
+   "weight": 1,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "基準の意味を知る",
+   "likely_issues": [
+    "K8",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P041",
+   "group": "C",
+   "title": {
+    "ja": "試験・治具の設計",
+    "en": "Test fixture designer",
+    "de": "Konstrukteur Prüfvorrichtungen"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    3,
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "治具を決める",
+   "likely_issues": [
+    "K5",
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P042",
+   "group": "C",
+   "title": {
+    "ja": "試験・官能評価",
+    "en": "Sensory evaluation specialist",
+    "de": "Spezialist sensorische Bewertung"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "数字と感じ方を結ぶ",
+   "likely_issues": [
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P043",
+   "group": "C",
+   "title": {
+    "ja": "品質・変更管理",
+    "en": "Change management engineer",
+    "de": "Ingenieur Änderungsmanagement"
+   },
+   "weight": 2,
+   "years": "11 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "変更の記録を残す",
+   "likely_issues": [
+    "K2",
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P044",
+   "group": "C",
+   "title": {
+    "ja": "試験・新人",
+    "en": "Test engineer, new",
+    "de": "Versuchsingenieur, neu"
+   },
+   "weight": 2,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "試験の流れを覚える",
+   "likely_issues": [
+    "K1",
+    "K3"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P045",
+   "group": "D",
+   "title": {
+    "ja": "機構・樹脂部品",
+    "en": "Mechanical designer (plastic parts)",
+    "de": "Konstrukteur Kunststoffteile"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "補強する場所を決める",
+   "likely_issues": [
+    "K4",
+    "K14"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P046",
+   "group": "D",
+   "title": {
+    "ja": "機構・3D CAD 担当",
+    "en": "3D CAD designer",
+    "de": "3D-CAD-Konstrukteur"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "CAD のファイルをそのまま読ませる",
+   "likely_issues": [
+    "K1",
+    "K2"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P047",
+   "group": "D",
+   "title": {
+    "ja": "機構・金型の窓口",
+    "en": "Tooling contact",
+    "de": "Ansprechpartner Werkzeugbau"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "形の変更を説明する",
+   "likely_issues": [
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P048",
+   "group": "D",
+   "title": {
+    "ja": "材料・樹脂の選定",
+    "en": "Materials engineer (polymer selection)",
+    "de": "Werkstoffingenieur (Kunststoffauswahl)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    2,
+    4
+   ],
+   "motive": "achievement",
+   "goal_ja": "材料を条件をそろえて比べる",
+   "likely_issues": [
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P049",
+   "group": "D",
+   "title": {
+    "ja": "材料・複合材",
+    "en": "Materials engineer (composites)",
+    "de": "Werkstoffingenieur (Verbundwerkstoffe)"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [
+    4
+   ],
+   "motive": "achievement",
+   "goal_ja": "物性の効きを見る",
+   "likely_issues": [
+    "K8",
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P050",
+   "group": "D",
+   "title": {
+    "ja": "材料・購入品の窓口",
+    "en": "Materials contact for bought-in parts",
+    "de": "Werkstoff-Ansprechpartner Zukaufteile"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    4
+   ],
+   "motive": "power",
+   "goal_ja": "グレード変更を説明する",
+   "likely_issues": [
+    "K13"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P051",
+   "group": "D",
+   "title": {
+    "ja": "材料・接着剤",
+    "en": "Adhesives engineer",
+    "de": "Klebstoff-Ingenieur"
+   },
+   "weight": 1,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "接着の効きを知る",
+   "likely_issues": [
+    "K13",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P052",
+   "group": "D",
+   "title": {
+    "ja": "機構・意匠",
+    "en": "Industrial design engineer",
+    "de": "Designingenieur"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "affiliation",
+   "goal_ja": "形と性能の差を見る",
+   "likely_issues": [
+    "K10",
+    "K1"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P053",
+   "group": "D",
+   "title": {
+    "ja": "機構・公差設計",
+    "en": "Tolerance engineer",
+    "de": "Toleranzingenieur"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "achievement",
+   "goal_ja": "ばらつきの幅を見る",
+   "likely_issues": [
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P054",
+   "group": "D",
+   "title": {
+    "ja": "材料・新人",
+    "en": "Materials engineer, new",
+    "de": "Werkstoffingenieur, neu"
+   },
+   "weight": 2,
+   "years": "0.5 年",
+   "expertise": "novice",
+   "stage": [
+    2
+   ],
+   "motive": "achievement",
+   "goal_ja": "物性値の意味を知る",
+   "likely_issues": [
+    "K8",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P055",
+   "group": "E",
+   "title": {
+    "ja": "電気・回路設計",
+    "en": "Circuit designer",
+    "de": "Schaltungsentwickler"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [
+    4,
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "部品の値と損失を決める",
+   "likely_issues": [
+    "K1",
+    "K7"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P056",
+   "group": "E",
+   "title": {
+    "ja": "電気・電源／駆動",
+    "en": "Power / drive engineer",
+    "de": "Ingenieur Leistungselektronik / Antrieb"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    3
+   ],
+   "motive": "achievement",
+   "goal_ja": "電圧と効率の要求を出す",
+   "likely_issues": [
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P057",
+   "group": "E",
+   "title": {
+    "ja": "システム・統合",
+    "en": "System integration engineer",
+    "de": "Systemintegrations-Ingenieur"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "複数の部品を合わせる",
+   "likely_issues": [
+    "K1",
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P058",
+   "group": "E",
+   "title": {
+    "ja": "システム・配置",
+    "en": "Packaging engineer",
+    "de": "Package-Ingenieur"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    3,
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "取付の制約を伝える",
+   "likely_issues": [
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P059",
+   "group": "E",
+   "title": {
+    "ja": "電気・EMC の窓口",
+    "en": "EMC contact",
+    "de": "EMV-Ansprechpartner"
+   },
+   "weight": 1,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "高い周波数の振る舞いを見る",
+   "likely_issues": [
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P060",
+   "group": "E",
+   "title": {
+    "ja": "ソフト・組込み",
+    "en": "Embedded software engineer",
+    "de": "Embedded-Software-Ingenieur"
+   },
+   "weight": 1,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "affiliation",
+   "goal_ja": "設定値を渡す",
+   "likely_issues": [
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P061",
+   "group": "E",
+   "title": {
+    "ja": "電気・新人",
+    "en": "Electrical engineer, new",
+    "de": "Elektroingenieur, neu"
+   },
+   "weight": 2,
+   "years": "1 年",
+   "expertise": "novice",
+   "stage": [
+    4
+   ],
+   "motive": "achievement",
+   "goal_ja": "基本の回路の意味を知る",
+   "likely_issues": [
+    "K9",
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P062",
+   "group": "E",
+   "title": {
+    "ja": "システム・アーキテクト",
+    "en": "System architect",
+    "de": "Systemarchitekt"
+   },
+   "weight": 1,
+   "years": "14 年",
+   "expertise": "expert",
+   "stage": [
+    1
+   ],
+   "motive": "power",
+   "goal_ja": "全体の構成を決める",
+   "likely_issues": [
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P063",
+   "group": "F",
+   "title": {
+    "ja": "管理・課長",
+    "en": "Engineering manager",
+    "de": "Abteilungsleiter Entwicklung"
+   },
+   "weight": 2,
+   "years": "18 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "審査の結論を早く読む",
+   "likely_issues": [
+    "K9",
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P064",
+   "group": "F",
+   "title": {
+    "ja": "企画・商品企画",
+    "en": "Product planner",
+    "de": "Produktplaner"
+   },
+   "weight": 1,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    1
+   ],
+   "motive": "power",
+   "goal_ja": "要求の当たりを数字にする",
+   "likely_issues": [
+    "K1",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P065",
+   "group": "F",
+   "title": {
+    "ja": "調達・コスト（VA/VE）",
+    "en": "Procurement / cost engineer (VA/VE)",
+    "de": "Einkauf / Kostenengineering (VA/VE)"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    4
+   ],
+   "motive": "power",
+   "goal_ja": "部品の費用の差を見る",
+   "likely_issues": [
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P066",
+   "group": "F",
+   "title": {
+    "ja": "営業技術",
+    "en": "Sales engineer",
+    "de": "Vertriebsingenieur"
+   },
+   "weight": 1,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    1
+   ],
+   "motive": "power",
+   "goal_ja": "客先の前で案を見せる",
+   "likely_issues": [
+    "K1",
+    "K2"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P067",
+   "group": "F",
+   "title": {
+    "ja": "管理・プロジェクト（PM）",
+    "en": "Project manager",
+    "de": "Projektleiter"
+   },
+   "weight": 1,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "進み具合を知る",
+   "likely_issues": [
+    "K3"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P068",
+   "group": "F",
+   "title": {
+    "ja": "管理・新任マネージャ",
+    "en": "New manager",
+    "de": "Neue Führungskraft"
+   },
+   "weight": 1,
+   "years": "3 年（管理）",
+   "expertise": "intermediate",
+   "stage": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "motive": "power",
+   "goal_ja": "道具の役割を把握する",
+   "likely_issues": [
+    "K8",
+    "K11"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P069",
+   "group": "G",
+   "title": {
+    "ja": "UX リサーチャー",
+    "en": "UX researcher",
+    "de": "UX-Researcher"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "詰まる所を見つける",
+   "likely_issues": [
+    "K1",
+    "K3",
+    "K11"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P070",
+   "group": "G",
+   "title": {
+    "ja": "UX リサーチャー（定量）",
+    "en": "UX researcher (quantitative)",
+    "de": "UX-Researcher (quantitativ)"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "操作の手数を数える",
+   "likely_issues": [
+    "K5",
+    "K6"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P071",
+   "group": "G",
+   "title": {
+    "ja": "UI デザイナー（業務系）",
+    "en": "UI designer (business software)",
+    "de": "UI-Designer (Fachanwendungen)"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "画面の型をそろえる",
+   "likely_issues": [
+    "K6",
+    "K7"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P072",
+   "group": "G",
+   "title": {
+    "ja": "インタラクションデザイナー",
+    "en": "Interaction designer",
+    "de": "Interaction Designer"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "状態と遷移を分かりやすくする",
+   "likely_issues": [
+    "K3",
+    "K14",
+    "K11"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P073",
+   "group": "G",
+   "title": {
+    "ja": "情報設計（IA）",
+    "en": "Information architect",
+    "de": "Informationsarchitekt"
+   },
+   "weight": 2,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "並びと名前を整理する",
+   "likely_issues": [
+    "K8",
+    "K6"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P074",
+   "group": "G",
+   "title": {
+    "ja": "テクニカルライター",
+    "en": "Technical writer",
+    "de": "Technischer Redakteur"
+   },
+   "weight": 2,
+   "years": "12 年",
+   "expertise": "expert",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "文を短く、言葉をそろえる",
+   "likely_issues": [
+    "K9",
+    "K7",
+    "K8"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P075",
+   "group": "G",
+   "title": {
+    "ja": "UX ライター",
+    "en": "UX writer",
+    "de": "UX-Writer"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "ボタンの言い方をそろえる",
+   "likely_issues": [
+    "K7",
+    "K9"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P076",
+   "group": "G",
+   "title": {
+    "ja": "アクセシビリティ（ロービジョン）",
+    "en": "Accessibility specialist (low vision)",
+    "de": "Barrierefreiheit (Sehbehinderung)"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "拡大しても崩れないか見る",
+   "likely_issues": [
+    "K4",
+    "K12"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P077",
+   "group": "G",
+   "title": {
+    "ja": "アクセシビリティ（キーボードだけ）",
+    "en": "Accessibility specialist (keyboard only)",
+    "de": "Barrierefreiheit (nur Tastatur)"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "マウス無しで使えるか見る",
+   "likely_issues": [
+    "K4",
+    "K15"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P078",
+   "group": "G",
+   "title": {
+    "ja": "アクセシビリティ（色覚）",
+    "en": "Accessibility specialist (colour vision)",
+    "de": "Barrierefreiheit (Farbsehen)"
+   },
+   "weight": 2,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "色だけで分けていないか見る",
+   "likely_issues": [
+    "K12"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P079",
+   "group": "G",
+   "title": {
+    "ja": "データ可視化の専門家",
+    "en": "Data visualisation specialist",
+    "de": "Spezialist Datenvisualisierung"
+   },
+   "weight": 2,
+   "years": "9 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "グラフの読み違いを減らす",
+   "likely_issues": [
+    "K12",
+    "K6"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P080",
+   "group": "G",
+   "title": {
+    "ja": "フロントエンド技術者",
+    "en": "Front-end engineer",
+    "de": "Frontend-Entwickler"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "重い画面と消える作業を減らす",
+   "likely_issues": [
+    "K2",
+    "K14"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P081",
+   "group": "G",
+   "title": {
+    "ja": "ソフトの QA",
+    "en": "Software QA",
+    "de": "Software-QA"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "壊れやすい操作を探す",
+   "likely_issues": [
+    "K11",
+    "K2",
+    "K16"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P082",
+   "group": "G",
+   "title": {
+    "ja": "デザインシステム担当",
+    "en": "Design system owner",
+    "de": "Verantwortlicher Designsystem"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "power",
+   "goal_ja": "部品と名前を共通にする",
+   "likely_issues": [
+    "K7",
+    "K6"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P083",
+   "group": "G",
+   "title": {
+    "ja": "ローカライズ",
+    "en": "Localisation specialist",
+    "de": "Lokalisierungsspezialist"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "別の言語の画面を確かめる",
+   "likely_issues": [
+    "K8",
+    "K9"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P084",
+   "group": "G",
+   "title": {
+    "ja": "研修担当",
+    "en": "Trainer",
+    "de": "Schulungsverantwortlicher"
+   },
+   "weight": 2,
+   "years": "11 年",
+   "expertise": "expert",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "新人向けの手順書を作る",
+   "likely_issues": [
+    "K1",
+    "K3"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P085",
+   "group": "G",
+   "title": {
+    "ja": "ユーザビリティテスト実施者",
+    "en": "Usability test moderator",
+    "de": "Usability-Test-Moderator"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "achievement",
+   "goal_ja": "課題を時間で測る",
+   "likely_issues": [
+    "K3",
+    "K5"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P086",
+   "group": "G",
+   "title": {
+    "ja": "サービスデザイナー",
+    "en": "Service designer",
+    "de": "Service Designer"
+   },
+   "weight": 1,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "power",
+   "goal_ja": "機能どうしの流れを見る",
+   "likely_issues": [
+    "K11"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P087",
+   "group": "G",
+   "title": {
+    "ja": "UX 責任者",
+    "en": "Head of UX",
+    "de": "UX-Leitung"
+   },
+   "weight": 2,
+   "years": "15 年",
+   "expertise": "expert",
+   "stage": [],
+   "motive": "power",
+   "goal_ja": "優先度を決める",
+   "likely_issues": [
+    "K1",
+    "K2"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P088",
+   "group": "G",
+   "title": {
+    "ja": "ヘルプ・サポート担当",
+    "en": "Help and support",
+    "de": "Hilfe und Support"
+   },
+   "weight": 1,
+   "years": "5 年",
+   "expertise": "intermediate",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "よくある質問をまとめる",
+   "likely_issues": [
+    "K8",
+    "K9"
+   ],
+   "ux_role": true
+  },
+  {
+   "id": "P089",
+   "group": "H",
+   "title": {
+    "ja": "海外の取引先の技術者（英語で読む）",
+    "en": "Customer engineer abroad (reads English)",
+    "de": "Ingenieur beim Kunden im Ausland (liest Englisch)"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "英語の書き出しを読む",
+   "likely_issues": [
+    "K8",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P090",
+   "group": "H",
+   "title": {
+    "ja": "外国籍の技術者（第二言語で読む）",
+    "en": "Engineer reading in a second language",
+    "de": "Ingenieur, liest in Zweitsprache"
+   },
+   "weight": 2,
+   "years": "4 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "やさしい言葉で読む",
+   "likely_issues": [
+    "K9",
+    "K8",
+    "K10"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P091",
+   "group": "H",
+   "title": {
+    "ja": "インターン（学生）",
+    "en": "Intern (student)",
+    "de": "Praktikant (Student)"
+   },
+   "weight": 1,
+   "years": "0 年",
+   "expertise": "novice",
+   "stage": [],
+   "motive": "affiliation",
+   "goal_ja": "触って仕組みを知る",
+   "likely_issues": [
+    "K1",
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P092",
+   "group": "H",
+   "title": {
+    "ja": "休職から復帰",
+    "en": "Returning after leave",
+    "de": "Rückkehrer nach Auszeit"
+   },
+   "weight": 2,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "変わった所を早く知る",
+   "likely_issues": [
+    "K11",
+    "K9"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P093",
+   "group": "H",
+   "title": {
+    "ja": "老眼の熟練者",
+    "en": "Senior expert with presbyopia",
+    "de": "Erfahrener Experte mit Altersweitsichtigkeit"
+   },
+   "weight": 2,
+   "years": "25 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "小さい字を読まずに済ませたい",
+   "likely_issues": [
+    "K4",
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P094",
+   "group": "H",
+   "title": {
+    "ja": "スマホでだけ見るレビュー者",
+    "en": "Reviewer on phone only",
+    "de": "Prüfer nur am Smartphone"
+   },
+   "weight": 1,
+   "years": "—",
+   "expertise": "n/a",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "スマホで結果を確かめる",
+   "likely_issues": [
+    "K4"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P095",
+   "group": "H",
+   "title": {
+    "ja": "小さいノート PC の出張者",
+    "en": "Traveller on a small laptop",
+    "de": "Reisender mit kleinem Laptop"
+   },
+   "weight": 2,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "狭い画面でも使う",
+   "likely_issues": [
+    "K5",
+    "K6"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P096",
+   "group": "H",
+   "title": {
+    "ja": "色覚に特性のある技術者",
+    "en": "Engineer with colour vision deficiency",
+    "de": "Ingenieur mit Farbsehschwäche"
+   },
+   "weight": 2,
+   "years": "7 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "グラフの線を見分ける",
+   "likely_issues": [
+    "K12"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P097",
+   "group": "H",
+   "title": {
+    "ja": "情報システムの審査担当",
+    "en": "IT security reviewer",
+    "de": "IT-Sicherheitsprüfer"
+   },
+   "weight": 1,
+   "years": "10 年",
+   "expertise": "expert",
+   "stage": [],
+   "motive": "power",
+   "goal_ja": "安全に配れるか見る",
+   "likely_issues": [
+    "K2",
+    "K16"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P098",
+   "group": "H",
+   "title": {
+    "ja": "協力会社の技術者",
+    "en": "Supplier engineer",
+    "de": "Ingenieur beim Zulieferer"
+   },
+   "weight": 1,
+   "years": "8 年",
+   "expertise": "intermediate",
+   "stage": [
+    6
+   ],
+   "motive": "affiliation",
+   "goal_ja": "渡された書き出しを読む",
+   "likely_issues": [
+    "K12",
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P099",
+   "group": "H",
+   "title": {
+    "ja": "海外拠点の技術者（英語画面）",
+    "en": "Engineer at an overseas site (English UI)",
+    "de": "Ingenieur an Auslandsstandort (englische Oberfläche)"
+   },
+   "weight": 1,
+   "years": "6 年",
+   "expertise": "intermediate",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goal_ja": "英語で使う",
+   "likely_issues": [
+    "K8"
+   ],
+   "ux_role": false
+  },
+  {
+   "id": "P100",
+   "group": "H",
+   "title": {
+    "ja": "再雇用の相談役",
+    "en": "Re-hired senior adviser",
+    "de": "Wiederbeschäftigter Seniorberater"
+   },
+   "weight": 1,
+   "years": "35 年",
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goal_ja": "経験と数字を照らす",
+   "likely_issues": [
+    "K13",
+    "K9"
+   ],
+   "ux_role": false
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+[
+ {"id": "E001", "kind": "task", "role": "edge", "title": {"en": "German engineer typing a decimal comma", "ja": "小数点にコンマを打つドイツの技術者", "de": "Ingenieur, der ein Dezimalkomma tippt"},
+  "weight": 2, "expertise": "intermediate", "tool_familiarity": 0, "stage": [6], "motive": "achievement", "has_data": true, "ux_role": false,
+  "context": {"lang": "de", "l2": false, "translate": false, "device": "laptop", "width": 1366, "input": "mouse", "patience_s": 120},
+  "tasks": ["compute"], "expect": {"must": ["[result]", "[value-ok]"], "must_not": ["[error]"], "max_steps": 6}},
+ {"id": "E002", "kind": "task", "role": "edge", "title": {"en": "Newcomer with no files of their own", "ja": "自分のファイルを持たない新人", "de": "Neuling ohne eigene Dateien"},
+  "weight": 3, "expertise": "novice", "tool_familiarity": -1.5, "stage": [3], "motive": "affiliation", "has_data": false, "ux_role": false,
+  "context": {"lang": "ja", "l2": false, "translate": false, "device": "laptop", "width": 1366, "input": "mouse", "patience_s": 90},
+  "tasks": ["find_tool", "load_example", "compute"], "expect": {"must": ["[result]", "[value-ok]"], "max_steps": 5}},
+ {"id": "E003", "kind": "task", "role": "edge", "title": {"en": "Keyboard-only accessibility reviewer", "ja": "キーボードだけのアクセシビリティ担当", "de": "Barrierefreiheitsprüfer nur mit Tastatur"},
+  "weight": 2, "expertise": "intermediate", "tool_familiarity": 0, "stage": [], "motive": "affiliation", "has_data": false, "ux_role": true,
+  "context": {"lang": "en", "l2": false, "translate": false, "device": "desktop", "width": 1440, "input": "keyboard", "patience_s": 300},
+  "tasks": ["find_tool", "load_example", "compute"], "expect": {"must": ["[result]"], "max_steps": 8}}
+]

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: beam deflection</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #223; background: #f5f6f3; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: #fff; border-bottom: 1px solid #dde; }
+  main { max-width: 680px; margin: 0 auto; padding: 18px; }
+  section { background: #fff; border: 1px solid #e3e5df; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  a { color: #24705a; }
+  button { font: inherit; margin: 4px 6px 4px 0; padding: 7px 12px; border-radius: 7px; border: 1px solid #bcc7c0; background: #fff; }
+  button:disabled { opacity: .5; }
+  [role=tab][aria-selected=true] { background: #24705a; color: #fff; }
+  label { display: grid; grid-template-columns: minmax(10em, 1fr) 8em 3em; gap: 8px; align-items: center; margin: 6px 0; }
+  input { font: inherit; padding: 5px 7px; border: 1px solid #bcc7c0; border-radius: 6px; min-width: 0; }
+  .src { display: inline-block; font-size: 12px; border: 1px solid #bcc7c0; border-radius: 4px; padding: 0 6px; }
+  .err { color: #a33; }
+</style>
+</head>
+<body>
+<header><b id="name"></b><button id="lang" type="button"></button></header>
+<main id="view"></main>
+<script>
+// Small demo used to self-test persona-tech: a cantilever beam deflection calculator in Japanese, English and German.
+// The language follows the browser unless stored; the stored value is JSON-encoded on purpose (see references/pitfalls.md).
+// Two small flaws are left on purpose so the report has something to find: a disabled export button with no reason (K3)
+// and hover-only help on the inputs (K4).
+const T = {
+  en: { name: 'Beam check', home: 'What do you want to do?', calc: 'Calculate the deflection of a cantilever beam', help: 'Terms and formula',
+        lead: 'Enter the beam and the load. Results update when you press Calculate.', example: 'Try with example values',
+        tIn: 'Input', tOut: 'Result', L: 'Length L', F: 'Force F', E: 'Young\'s modulus E', I: 'Second moment of area I',
+        run: 'Calculate', exp: 'Export', res: 'Deflection at the free end', src: 'Published formula (Euler–Bernoulli beam)',
+        bad: 'Please enter numbers greater than 0.', none: 'Enter values or try the example first.',
+        gloss: [['Deflection', 'How far the free end moves.'], ['Young\'s modulus (E)', 'How stiff the material is.'], ['Second moment of area (I)', 'How stiff the cross-section shape is.']],
+        formula: 'δ = F·L³ / (3·E·I)', hint: 'Use the units shown next to each field.' },
+  ja: { name: 'はりの確認', home: 'やりたいこと', calc: '片持ちはりのたわみを計算する', help: '用語と式',
+        lead: 'はりと荷重を入れて「計算する」を押します。', example: '例の値で試す',
+        tIn: '入力', tOut: '結果', L: '長さ L', F: '荷重 F', E: 'ヤング率 E', I: '断面二次モーメント I',
+        run: '計算する', exp: '書き出す', res: '先端のたわみ', src: '公開の式（オイラー・ベルヌーイのはり）',
+        bad: '0 より大きい数を入れてください。', none: '値を入れるか、例の値で試してください。',
+        gloss: [['たわみ（deflection）', '先端がどれだけ動くか。'], ['ヤング率（E）', '材料の硬さ。'], ['断面二次モーメント（I）', '断面の形の硬さ。']],
+        formula: 'δ = F·L³ / (3·E·I)', hint: '欄の右の単位で入れてください。' },
+  de: { name: 'Balkenprüfung', home: 'Was möchten Sie tun?', calc: 'Durchbiegung eines Kragbalkens berechnen', help: 'Begriffe und Formel',
+        lead: 'Balken und Last eingeben, dann „Berechnen“ drücken.', example: 'Mit Beispielwerten testen',
+        tIn: 'Eingabe', tOut: 'Ergebnis', L: 'Länge L', F: 'Kraft F', E: 'Elastizitätsmodul E', I: 'Flächenträgheitsmoment I',
+        run: 'Berechnen', exp: 'Exportieren', res: 'Durchbiegung am freien Ende', src: 'Veröffentlichte Formel (Euler-Bernoulli-Balken)',
+        bad: 'Bitte Zahlen größer als 0 eingeben.', none: 'Werte eingeben oder zuerst das Beispiel testen.',
+        gloss: [['Durchbiegung', 'Wie weit sich das freie Ende bewegt.'], ['Elastizitätsmodul (E)', 'Wie steif der Werkstoff ist.'], ['Flächenträgheitsmoment (I)', 'Wie steif die Querschnittsform ist.']],
+        formula: 'δ = F·L³ / (3·E·I)', hint: 'Einheiten rechts neben dem Feld verwenden.' },
+};
+const UNIT = { L: 'mm', F: 'N', E: 'GPa', I: 'mm⁴' };
+const EXAMPLE = { L: '200', F: '50', E: '210', I: '8000' };
+let lang = (() => { try { return JSON.parse(localStorage.getItem('lang')); } catch (e) { return null; } })() || (navigator.language || 'en').slice(0, 2);
+if (!T[lang]) lang = 'en';
+const S = { v: { L: '', F: '', E: '', I: '' }, tab: 'in', out: null };
+const t = () => T[lang];
+const num = s => { const x = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return isFinite(x) ? x : NaN; };  // accepts 1,5 and 1.5
+const route = () => location.hash.replace(/^#\/?/, '');
+function compute() {
+  const L = num(S.v.L), F = num(S.v.F), E = num(S.v.E) * 1000, I = num(S.v.I);   // E: GPa -> N/mm²
+  if (![L, F, E, I].every(x => x > 0)) { S.out = { err: true }; return; }
+  S.out = { d: F * L ** 3 / (3 * E * I) };
+  S.tab = 'out';
+}
+function render() {
+  document.documentElement.lang = lang;
+  document.getElementById('name').textContent = t().name;
+  document.getElementById('lang').textContent = { en: '日本語', ja: 'Deutsch', de: 'English' }[lang];
+  const v = document.getElementById('view'), r = route();
+  if (r === 'calc') {
+    const fields = Object.keys(UNIT).map(k => `<label>${t()[k]}<input data-k="${k}" aria-label="${t()[k]}" title="${t().hint}" value="${S.v[k]}" inputmode="decimal"><span>${UNIT[k]}</span></label>`).join('');
+    const out = !S.out ? `<p>${t().none}</p>` : S.out.err ? `<p class="err" id="result" data-k="error">${t().bad}</p>`
+      : `<p id="result" data-k="result" data-v="${S.out.d.toFixed(4)}">${t().res}: <b>${S.out.d.toLocaleString(lang, { maximumFractionDigits: 4 })} mm</b></p><p><span class="src">${t().src}</span></p>`;
+    v.innerHTML = `<section><h1>${t().calc}</h1><p>${t().lead}</p>
+      <div role="tablist"><button role="tab" data-tab="in" aria-selected="${S.tab === 'in'}">${t().tIn}</button><button role="tab" data-tab="out" aria-selected="${S.tab === 'out'}">${t().tOut}</button></div></section>
+      <section>${S.tab === 'in' ? `${fields}<button id="example" type="button">${t().example}</button><button id="run" type="button">${t().run}</button>`
+        : `${out}<button id="export" type="button" disabled>${t().exp}</button>`}</section>
+      <p><a href="#/help">${t().help}</a></p>`;
+  } else if (r === 'help') {
+    v.innerHTML = `<section><h1>${t().help}</h1><dl>${t().gloss.map(([a, b]) => `<dt><b>${a}</b></dt><dd>${b}</dd>`).join('')}</dl><p>${t().formula}</p><p><a href="#/calc">${t().calc}</a></p></section>`;
+  } else {
+    v.innerHTML = `<section><h1>${t().home}</h1><ul><li><a href="#/calc" data-goal="calc">${t().calc}</a></li><li><a href="#/help" data-goal="help">${t().help}</a></li></ul></section>`;
+  }
+}
+document.addEventListener('input', e => { if (e.target.dataset.k) S.v[e.target.dataset.k] = e.target.value; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'lang') { lang = { en: 'ja', ja: 'de', de: 'en' }[lang]; localStorage.setItem('lang', JSON.stringify(lang)); }
+  if (b.dataset.tab) S.tab = b.dataset.tab;
+  if (b.id === 'example') Object.assign(S.v, EXAMPLE);
+  if (b.id === 'run') compute();
+  render();
+});
+addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>

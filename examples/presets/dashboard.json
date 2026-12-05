@@ -1,0 +1,131 @@
+{
+ "seed": "dashboard",
+ "note": "Dashboard / monitoring. Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "engineering_manager",
+   "roster": "P063",
+   "share": 0.3,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "phone": 0.5,
+     "laptop": 0.5
+    }
+   },
+   "tasks": [
+    "find_number",
+    "read_chart"
+   ],
+   "expect": []
+  },
+  {
+   "role": "project_manager",
+   "roster": "P067",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 0.7,
+     "phone": 0.3
+    }
+   },
+   "tasks": [
+    "find_number"
+   ],
+   "expect": []
+  },
+  {
+   "role": "colour_vision_engineer",
+   "roster": "P096",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "read_chart"
+   ],
+   "expect": []
+  },
+  {
+   "role": "colour_a11y",
+   "roster": "P078",
+   "share": 0.1,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "en": 1.0
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "read_chart"
+   ],
+   "expect": [],
+   "ux_role": true
+  },
+  {
+   "role": "phone_reviewer",
+   "roster": "P094",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "phone": 1.0
+    }
+   },
+   "tasks": [
+    "find_number"
+   ],
+   "expect": []
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

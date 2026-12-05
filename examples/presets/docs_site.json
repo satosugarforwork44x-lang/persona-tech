@@ -1,0 +1,115 @@
+{
+ "seed": "docs_site",
+ "note": "Technical documentation site. Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "midcareer_new",
+   "roster": "P004",
+   "share": 0.3,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 0.6,
+     "desktop": 0.4
+    },
+    "read_share": [
+     0.15,
+     0.3
+    ]
+   },
+   "tasks": [
+    "search",
+    "read_answer"
+   ],
+   "expect": []
+  },
+  {
+   "role": "engineer_l2",
+   "roster": "P090",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.4,
+     "de": 0.2
+    },
+    "device": {
+     "laptop": 1.0
+    },
+    "l2": 1.0,
+    "translate": 0.5
+   },
+   "tasks": [
+    "read_answer"
+   ],
+   "expect": []
+  },
+  {
+   "role": "tech_writer",
+   "roster": "P074",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.5,
+     "en": 0.5
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "read_answer",
+    "check_terms"
+   ],
+   "expect": [],
+   "ux_role": true
+  },
+  {
+   "role": "returning",
+   "roster": "P092",
+   "share": 0.3,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 1.0
+    }
+   },
+   "tasks": [
+    "find_changes"
+   ],
+   "expect": []
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

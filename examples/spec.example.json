@@ -1,0 +1,156 @@
+{
+ "seed": "demo-beam",
+ "note": "Spec for the demo beam calculator. Roles and shares are examples (assumptions).",
+ "roster": "roster.json",
+ "count": 60,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "design_novice",
+   "roster": "P001",
+   "share": 0.3,
+   "has_data": 0.2,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.5,
+     "en": 0.25,
+     "de": 0.25
+    },
+    "device": {
+     "laptop": 0.6,
+     "desktop": 0.3,
+     "phone": 0.1
+    },
+    "patience_s": [
+     60,
+     300
+    ]
+   },
+   "tasks": [
+    "find_tool",
+    "load_example",
+    "compute"
+   ],
+   "max_steps": 8,
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]",
+      "[value-ok]"
+     ],
+     "must_not": [
+      "[error]"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "design_mid",
+   "roster": "P006",
+   "share": 0.3,
+   "has_data": 0.9,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 0.7,
+     "laptop": 0.3
+    }
+   },
+   "tasks": [
+    "compute"
+   ],
+   "max_steps": 8,
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]",
+      "[value-ok]"
+     ],
+     "must_not": [
+      "[error]"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "cae_analyst",
+   "roster": "P021",
+   "share": 0.2,
+   "has_data": 0.9,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "en": 0.5,
+     "de": 0.5
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "compute"
+   ],
+   "max_steps": 6,
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]",
+      "[value-ok]"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reviewer_phone",
+   "roster": "P094",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "phone": 1.0
+    },
+    "l2": 0.3,
+    "translate": 0.3
+   },
+   "tasks": [
+    "find_tool",
+    "load_example",
+    "compute"
+   ],
+   "max_steps": 8,
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]"
+     ]
+    }
+   ]
+  }
+ ]
+}

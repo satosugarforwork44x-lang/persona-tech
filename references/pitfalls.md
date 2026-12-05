@@ -1,0 +1,16 @@
+# Pitfalls
+
+| Pitfall | What happens | Fix |
+|---|---|---|
+| Headless browser locale | Headless Chromium is `en-US`; a product that follows `navigator.language` renders English. | Open pages with an explicit locale for each of `ja-JP`, `en-US`, `de-DE`. |
+| Decimal comma | Tests type `1.5` only; German users type `1,5` and get a wrong value or an error. | Run number tasks in `de-DE` with a comma (K18). |
+| Only the first tab is measured | Hidden tabs and results after a computation are never counted. | Click through tabs (`--tabs`) and script the computation in routes or the adapter. |
+| Real data in tests | Internal measurements or customer files end up in screenshots and reports. | Use example data the product ships or synthetic data; never publish screenshots of real data. |
+| Personas from real colleagues | A persona copied from a colleague leaks identity and biases the test. | Archetypes only; no names, sites, part numbers or customers. |
+| LLM personas as data | Generated text looks plausible and is taken as evidence. | Draft with an LLM, then tie each attribute to a source or mark it as an assumption (White et al. 2023). |
+| Loosening expectations | A failing check is "fixed" by weakening it. | Decide whether the product or the expectation is wrong; write it down. |
+| Score without data | Issues are listed from persona opinions only. | Every issue must point to a measured number (Matthews et al. 2012). |
+| One width, one language | Layout works in English on a desktop, breaks in German on a laptop. | Run 1366 / 1440 and 390 px, and all three languages. |
+| Long computations time out | A test waits on a minute-long job and the runner gives up. | Use small example models, run long tasks alone, report timing separately. |
+| Counting text inside charts | Axis labels and legends inflate sentence counts. | Count prose (`p`, `li`, `dd`, field hints) only; measure charts separately. |
+| Treating weights as truth | Scores look precise. | Show the sensitivity check; weights are assumptions. |

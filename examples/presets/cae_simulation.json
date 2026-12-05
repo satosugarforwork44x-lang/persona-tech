@@ -1,0 +1,178 @@
+{
+ "seed": "cae_simulation",
+ "note": "Simulation / CAE tool. Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "design_novice_cae",
+   "roster": "P005",
+   "share": 0.2,
+   "has_data": 0.2,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 0.6,
+     "desktop": 0.4
+    },
+    "patience_s": [
+     120,
+     600
+    ]
+   },
+   "tasks": [
+    "load_example",
+    "compute",
+    "compare"
+   ],
+   "expect": []
+  },
+  {
+   "role": "design_mid",
+   "roster": "P006",
+   "share": 0.3,
+   "has_data": 0.8,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 0.7,
+     "laptop": 0.3
+    },
+    "patience_s": [
+     300,
+     1800
+    ]
+   },
+   "tasks": [
+    "load_file",
+    "compute",
+    "compare",
+    "export"
+   ],
+   "expect": []
+  },
+  {
+   "role": "cae_analyst",
+   "roster": "P021",
+   "share": 0.2,
+   "has_data": 0.9,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    },
+    "patience_s": [
+     600,
+     3600
+    ]
+   },
+   "tasks": [
+    "load_file",
+    "compute",
+    "check_basis"
+   ],
+   "expect": []
+  },
+  {
+   "role": "correlation_engineer",
+   "roster": "P031",
+   "share": 0.1,
+   "has_data": 0.9,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "load_file",
+    "compare",
+    "export"
+   ],
+   "expect": []
+  },
+  {
+   "role": "review_chair",
+   "roster": "P015",
+   "share": 0.1,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 0.7,
+     "phone": 0.3
+    }
+   },
+   "tasks": [
+    "read_export",
+    "check_basis"
+   ],
+   "expect": []
+  },
+  {
+   "role": "ux_researcher",
+   "roster": "P069",
+   "share": 0.1,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.5,
+     "en": 0.5
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "load_example",
+    "compute"
+   ],
+   "expect": [],
+   "ux_role": true
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

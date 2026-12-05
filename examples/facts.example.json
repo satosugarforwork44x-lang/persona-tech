@@ -1,0 +1,4 @@
+{
+ "K2": {"hit": true, "evidence": "demo keeps inputs only in memory; reload loses them (checked by hand)"},
+ "K12": {"hit": true, "evidence": "export button is disabled; no export carries the formula or version (checked by hand)"}
+}

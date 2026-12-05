@@ -1,0 +1,116 @@
+{
+ "seed": "calculator",
+ "note": "Engineering calculator. Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "design_novice",
+   "roster": "P001",
+   "share": 0.3,
+   "has_data": 0.2,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 0.5,
+     "desktop": 0.3,
+     "phone": 0.2
+    }
+   },
+   "tasks": [
+    "find_tool",
+    "load_example",
+    "compute"
+   ],
+   "expect": []
+  },
+  {
+   "role": "series_change",
+   "roster": "P011",
+   "share": 0.3,
+   "has_data": 0.9,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 0.6,
+     "laptop": 0.4
+    }
+   },
+   "tasks": [
+    "compute"
+   ],
+   "expect": []
+  },
+  {
+   "role": "line_inspector",
+   "roster": "P040",
+   "share": 0.2,
+   "has_data": 0.5,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "phone": 0.6,
+     "laptop": 0.4
+    }
+   },
+   "tasks": [
+    "find_tool",
+    "compute"
+   ],
+   "expect": []
+  },
+  {
+   "role": "customer_engineer_abroad",
+   "roster": "P089",
+   "share": 0.2,
+   "has_data": 0.5,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "en": 0.5,
+     "de": 0.5
+    },
+    "device": {
+     "laptop": 0.7,
+     "phone": 0.3
+    },
+    "l2": 0.5,
+    "translate": 0.3
+   },
+   "tasks": [
+    "compute",
+    "read_result"
+   ],
+   "expect": []
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

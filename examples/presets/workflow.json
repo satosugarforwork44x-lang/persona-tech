@@ -1,0 +1,114 @@
+{
+ "seed": "workflow",
+ "note": "Internal workflow (approval, BOM, change). Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "change_management",
+   "roster": "P043",
+   "share": 0.3,
+   "has_data": 1.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "create",
+    "hand_off"
+   ],
+   "expect": []
+  },
+  {
+   "role": "approver",
+   "roster": "P063",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 0.6,
+     "phone": 0.4
+    }
+   },
+   "tasks": [
+    "approve"
+   ],
+   "expect": []
+  },
+  {
+   "role": "quality_audit",
+   "roster": "P037",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 1.0
+    }
+   },
+   "tasks": [
+    "trace_history"
+   ],
+   "expect": []
+  },
+  {
+   "role": "editor_interrupted",
+   "roster": "P011",
+   "share": 0.3,
+   "has_data": 1.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    },
+    "patience_s": [
+     60,
+     300
+    ]
+   },
+   "tasks": [
+    "create",
+    "resume",
+    "delete_undo"
+   ],
+   "expect": []
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

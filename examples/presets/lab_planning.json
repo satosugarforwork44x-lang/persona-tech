@@ -1,0 +1,111 @@
+{
+ "seed": "lab_planning",
+ "note": "Lab / test planning app. Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "test_new",
+   "roster": "P044",
+   "share": 0.3,
+   "has_data": 0.2,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "laptop": 1.0
+    }
+   },
+   "tasks": [
+    "load_example",
+    "plan"
+   ],
+   "expect": []
+  },
+  {
+   "role": "standards_engineer",
+   "roster": "P032",
+   "share": 0.2,
+   "has_data": 0.5,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "plan",
+    "check_basis"
+   ],
+   "expect": []
+  },
+  {
+   "role": "fixture_designer",
+   "roster": "P041",
+   "share": 0.3,
+   "has_data": 0.8,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "plan",
+    "compute"
+   ],
+   "expect": []
+  },
+  {
+   "role": "keyboard_a11y",
+   "roster": "P077",
+   "share": 0.2,
+   "has_data": 0.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "en": 1.0
+    },
+    "device": {
+     "desktop": 1.0
+    },
+    "input": {
+     "keyboard": 1.0
+    }
+   },
+   "tasks": [
+    "plan"
+   ],
+   "expect": [],
+   "ux_role": true
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

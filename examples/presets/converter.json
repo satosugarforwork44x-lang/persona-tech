@@ -1,0 +1,111 @@
+{
+ "seed": "converter",
+ "note": "File converter / importer. Roles, shares and contexts are examples (assumptions). Replace with your sources; add product-specific expectations (references/domains.md).",
+ "roster": "../roster.json",
+ "count": 120,
+ "sources": {
+  "A01": "Example roles and shares: assumption"
+ },
+ "roles": [
+  {
+   "role": "cad_designer",
+   "roster": "P046",
+   "share": 0.3,
+   "has_data": 1.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "load_file",
+    "check_errors",
+    "export"
+   ],
+   "expect": []
+  },
+  {
+   "role": "engineer_l2",
+   "roster": "P090",
+   "share": 0.2,
+   "has_data": 1.0,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "en": 0.5,
+     "de": 0.5
+    },
+    "device": {
+     "laptop": 1.0
+    },
+    "l2": 1.0,
+    "translate": 0.4
+   },
+   "tasks": [
+    "load_file",
+    "check_errors"
+   ],
+   "expect": []
+  },
+  {
+   "role": "materials_selection",
+   "roster": "P048",
+   "share": 0.2,
+   "has_data": 0.8,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "ja": 0.4,
+     "en": 0.3,
+     "de": 0.3
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "load_file",
+    "export"
+   ],
+   "expect": []
+  },
+  {
+   "role": "software_qa",
+   "roster": "P081",
+   "share": 0.3,
+   "has_data": 0.5,
+   "sources": [
+    "A01"
+   ],
+   "context": {
+    "lang": {
+     "en": 1.0
+    },
+    "device": {
+     "desktop": 1.0
+    }
+   },
+   "tasks": [
+    "load_bad_file",
+    "check_errors"
+   ],
+   "expect": [],
+   "ux_role": true
+  }
+ ],
+ "score": {
+  "thresholds": {}
+ }
+}

@@ -1,0 +1,27 @@
+# Report template
+
+```markdown
+## Round N (date, who asked, product version)
+
+### Summary
+- What was measured (screens, tabs, languages, widths, personas) and what passed (zero counts).
+- Top 5–7 issues by score, each with its code.
+- Fixes to do first; which need approval (new features).
+
+### 1. Measured facts (layer 3)
+| Quantity | Count | Where |
+
+### 2. Issues (score = sum of weights of affected personas)
+| Code | Issue | Personas | Score | Evidence |
+
+### 3. Fixes (estimates)
+| Fix | Change | Issues | Effort |
+
+### 4. Improved since the last round
+
+### 5. Limits
+- Personas are hypotheses, not real users.
+- What was not measured; which values are assumptions.
+```
+
+ToDo table when asked: split fixes into "wording and display (no approval needed)" and "new features (approval needed)"; columns order, fix, issues (score), effort, status.

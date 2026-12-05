@@ -1,0 +1,56 @@
+# Persona schema
+
+A persona is a test fixture: an archetype of goals, work situation and skills, compiled from data, with expectations written before the test runs (Blomkvist 2002; Pruitt & Grudin 2003). It is not a real or average person.
+
+Keep three layers apart, as practitioners need them apart (Matthews et al. 2012):
+
+1. **Role** — what job the person does (from the roster).
+2. **Persona** — goals, stage of work, motive, skills and context.
+3. **Data** — what you measured on the product (`scripts/ux_scan.py`, `scripts/run_tasks.py`). Problems are reported only when tied to this layer.
+
+## Task user (works through the product)
+
+| Field | Meaning | Example |
+|---|---|---|
+| `id` | Stable id; also the random seed | `T0017` |
+| `role` | Role from the spec or roster | `design_novice`, `cae_analyst`, `ux_writer` |
+| `title` | One line in `ja`, `en`, `de` | `{"en": "Design engineer, new (mechanical graduate)", …}` |
+| `weight` | 3 primary (decides with the tool daily), 2 secondary (helps or checks), 1 peripheral (reads or uses rarely) | `3` |
+| `expertise` | `novice` / `intermediate` / `expert` in the domain | `novice` |
+| `tool_familiarity` | z-score: how well they know this product | `-1.2` |
+| `stage` | Cross design stages they work in: 1 clarify objectives, 2 functions, 3 requirements, 4 alternatives, 5 evaluate, 6 details | `[3, 6]` |
+| `motive` | `achievement`, `power`, `affiliation` (McClelland & Boyatzis 1982) | `achievement` |
+| `context.lang` | Language they read (`ja`, `en`, `de`) | `de` |
+| `context.l2` | Reads the UI in a second language | `true` |
+| `context.translate` | Uses machine translation | `false` |
+| `context.device` | `desktop`, `laptop`, `phone` | `laptop` |
+| `context.width` | Viewport width in px | `1366` |
+| `context.input` | `mouse`, `keyboard`, `touch`, `screen_reader`, `zoom200` | `keyboard` |
+| `context.patience_s` | Seconds before giving up on a step | `180` |
+| `context.speed` | Reading speed (chars/min for `ja`, words/min for `en`, `de`) | `653` |
+| `context.read_share` | Share of text actually read | `0.25` |
+| `has_data` | Has their own input files at hand (`false`: must try with examples) | `false` |
+| `tasks` | Tasks they try, from the spec | `["find_tool", "load_example", "compute", "export"]` |
+| `expect` | What must and must not happen | `{"must": ["[result]"], "must_not": ["[error]"], "max_steps": 6}` |
+
+Likely issues are **not** written by hand per persona: `scripts/score.py` derives them from the measured data and the persona's context (see `issues.md`).
+
+## Edge personas to write by hand
+
+The generator samples the middle. Add these by hand when they apply:
+
+- first-time user with no files of their own (needs examples)
+- expert who skips every hint and goes straight to the numbers
+- reviewer who only reads an export or a screenshot, never the app
+- engineer who reads the UI in a second language, with and without machine translation
+- German-locale user who types decimals with a comma (`1,5`)
+- keyboard-only, screen-reader, 200 % zoom, colour-vision-deficient users
+- someone on a phone or a 1366 × 768 laptop
+- someone interrupted halfway (closes the tab, comes back next day)
+- someone who runs a long computation and needs to stop it
+- auditor who asks where every number comes from
+- by product type: see `domains.md`
+
+## Expectations
+
+Write expectations as checks a script can run: text or keys that must appear, text that must not appear, a result reachable within N steps or T seconds, no page error, no horizontal overflow. Name the source or rule of each expectation. When a check fails, decide whether the product or the expectation is wrong, and record the decision.
