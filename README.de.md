@@ -29,6 +29,9 @@ Er hat dieselbe Form wie der Schwester-Skill [persona-validation](https://github
 
 ## Verwendung
 
+Um Rollen aus Nutzerforschung zu bilden, zuerst Design-Personas mit [persona-builder](https://github.com/satosugarforwork44x-lang/persona-builder) erstellen und mit `export_spec.py --target tech` exportieren. Jedes Ziel bringt eine Prüfmarke mit, die der Adapter vom Bildschirm lesen können muss („Adapter markers“ in `references/persona_schema.md`).
+
+
 Als Skill: Diesen Repository-Ordner in Claude als Skill hinzufügen (`SKILL.md` ist der Einstieg).
 
 Nur die Skripte:

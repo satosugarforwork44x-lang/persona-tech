@@ -29,6 +29,9 @@
 
 ## 使い方
 
+調査データから役割を作るときは、先に [persona-builder](https://github.com/satosugarforwork44x-lang/persona-builder) で設計用の人物像を作り、`export_spec.py --target tech` で spec に書き出せます。目的ごとの確認マーカーは、アダプタが画面から読み取れる形にしておきます（`references/persona_schema.md` の「Adapter markers」）。
+
+
 スキルとして使う場合は、このリポジトリのフォルダをそのまま Claude のスキルとして追加します（`SKILL.md` が入口です）。
 
 スクリプトだけを使う場合：

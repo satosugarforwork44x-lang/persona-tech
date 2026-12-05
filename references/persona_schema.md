@@ -60,3 +60,16 @@ The generator samples the middle. Add these by hand when they apply:
 ## Expectations
 
 Write expectations as checks a script can run: text or keys that must appear, text that must not appear, a result reachable within N steps or T seconds, no page error, no horizontal overflow. Name the source or rule of each expectation. When a check fails, decide whether the product or the expectation is wrong, and record the decision.
+
+## Adapter markers
+
+Expectations name markers; the adapter emits them. A marker means one observable fact on the screen the persona is on, found by selector, never by searching the whole page for a word (a help link or a badge can contain the same word; see `pitfalls.md`). The demo adapter emits:
+
+| Marker | Fact |
+|---|---|
+| `[result]`, `[error]` | Result element and its kind |
+| `[value-ok]` | Shown value matches the reference calculation |
+| `[source]` | A source note sits with the result (K13) |
+| `[formula]` | The equation itself is shown with the result |
+
+Personas exported from persona-builder carry one check per goal (`goals[].check`); each check must be a marker your adapter can emit, or the goal is never tested.
