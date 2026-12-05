@@ -13,7 +13,7 @@ A persona is affected when the rule in the last column holds **or** its roster a
 | K5 | Too many fields or buttons in one view | `inputs`, `buttons` | > 15 inputs or > 20 buttons | novices, laptop/phone |
 | K6 | Too many tabs or steps | `tabs`, `steps` | > 6 | novices, small screens |
 | K7 | Verbs for the same action vary | static term count `--terms` | > 1 verb per action | everyone (weight halved for experts) |
-| K8 | Terms vary or abbreviations unexplained | `abbr`, static term count | > 5 unexplained abbreviations | novices, `l2`, `translate`, peripheral roles |
+| K8 | Terms vary or abbreviations unexplained | `abbr` (an abbreviation counts as explained when an expansion in brackets follows it once on the screen), static term count | > 5 unexplained abbreviations | novices, `l2`, `translate`, peripheral roles |
 | K9 | Sentences too long | `over_long` share | > 10 % of sentences | `l2`, `translate`, novices, low read_share |
 | K10 | Jargon or katakana-only part names | `kata` (ja) | > 0.4 | `l2`, novices |
 | K11 | Hand-offs between tools unclear | manual or `run_tasks.py` steps | task needs > max_steps | intermediate+ in stage 4–5 |

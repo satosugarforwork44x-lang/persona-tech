@@ -43,7 +43,9 @@ MEASURE = r"""([sel, prose, tabsSel, badgeSel, glossary]) => {
   const all = sents.join('');
   const jp = (all.match(/[぀-ヿ一-鿿]/g) || []).length, kata = (all.match(/[゠-ヿ]/g) || []).length;
   const gl = new Set(glossary.map(g => g.toUpperCase()));
-  const abbr = [...new Set(all.match(/\b[A-Z][A-Z0-9_]{1,6}\b/g) || [])].filter(a => !gl.has(a));
+  // explained on this screen: written once as "ABBR (…)" or "ABBR（…）" (an expansion in brackets right after it)
+  const explained = (a) => new RegExp(`\\b${a}\\s?[（(]`).test(all);
+  const abbr = [...new Set(all.match(/\b[A-Z][A-Z0-9_]{1,6}\b/g) || [])].filter(a => !gl.has(a) && !explained(a));
   const clipped = [...root.querySelectorAll('button,label,th,[role=tab],a')].filter(e => vis(e) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').length;
   const lim = isJa ? [60, 100] : [25, 40];
   return {
