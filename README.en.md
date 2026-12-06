@@ -38,6 +38,7 @@ Scripts only:
 
 ```bash
 pip install playwright && playwright install chromium
+python3 scripts/check_docs.py      # README and SKILL match the repository (paths, counts)
 cd examples && ./selftest.sh        # runs everything on the demo (reports in /tmp/pt-selftest)
 ```
 
