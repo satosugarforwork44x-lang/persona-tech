@@ -14,6 +14,9 @@ The demo shows a source badge but not the equation next to the result, so [formu
 absent on purpose: an expectation that needs it fails, and a person decides whether the
 product or the expectation is wrong (references/pitfalls.md).
 """
+
+MARKERS = ["[result]", "[error]", "[value-ok]", "[source]", "[formula]"]  # what this adapter can return; run_tasks flags expectation markers outside it
+
 LOCALE = {"ja": "ja-JP", "en": "en-US", "de": "de-DE"}
 OWN = {"L": "250", "F": "40.5", "E": "70", "I": "12000"}       # someone's own beam (synthetic)
 EXAMPLE = {"L": 200, "F": 50, "E": 210, "I": 8000}
