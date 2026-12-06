@@ -4,7 +4,7 @@
 
 Ein Skill, mit dem man quellenbasierte Personas von Ingenieurinnen und Ingenieuren (Konstruktion, Berechnung, Versuch, Qualität) und UX-Fachleuten erstellt und damit die schwer bedienbaren Stellen technischer Websites und Anwendungen findet und priorisiert – auf Grundlage gemessener Fakten. Geeignet für CAE- und Berechnungswerkzeuge, Messdatenanalyse, Dateikonverter, Dashboards, technische Dokumentation und interne Entwicklungsabläufe.
 
-Er hat dieselbe Form wie der Schwester-Skill [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) (allgemeine Nutzerinnen und Nutzer), angepasst an technische Werkzeuge.
+Er hat dieselbe Form wie der Schwester-Skill [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) (allgemeine Nutzerinnen und Nutzer), angepasst an technische Werkzeuge. [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz), der Business Cases prüft, nutzt diese Archetypen für sein technisches Gremium.
 
 ## Was er macht
 
