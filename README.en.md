@@ -4,7 +4,7 @@
 
 A skill for building source-grounded personas of engineers (design, analysis, test, quality) and UX people, and using them to find and rank what is hard to use in technical websites and apps — from measured facts. It works for CAE and calculation tools, measurement analysis, file converters, dashboards, technical documentation and internal engineering workflows.
 
-It follows the same shape as its sister skill [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) (general users), adapted to technical tools.
+It follows the same shape as its sister skill [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) (general users), adapted to technical tools. [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz), which reviews business cases, draws on these archetypes for its technical panel.
 
 ## What it does
 

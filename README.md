@@ -4,7 +4,7 @@
 
 技術系の Web サイト・アプリの性格（誰が使うか、データ、配り方、置き換えるもの など）を最初に調べ、188 人の雛形から合う人物像（ペルソナ）だけを選んで、使いにくい所を数えた事実から見つけて優先度をつけるためのスキルです。CAE・計算ツール、測定データの解析、ファイルの変換、ダッシュボード、技術文書、社内の業務フローに使えます。
 
-姉妹スキル [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation)（一般の利用者向け）と同じ形で、技術系の道具に合わせています。
+姉妹スキル [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation)（一般の利用者向け）と同じ形で、技術系の道具に合わせています。事業の案件を審査する [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz) は、技術的な懸念の指摘にこのスキルの雛形を使います。
 
 ## できること
 
