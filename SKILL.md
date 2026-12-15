@@ -67,3 +67,7 @@ Track these as a task list.
 - `examples/presets/` — starter specs for eight kinds of technical tools.
 - `examples/` — a small trilingual demo (a beam deflection calculator with two deliberate flaws), its spec, adapter, routes, facts and edge personas, used to self-test the scripts.
 - `references/` — app profile, schema, roster, issues, resistance and misuse, expertise, language, product types, assumptions, pitfalls, report template, bibliography.
+
+## Packaging
+
+`scripts/build_skill.py` checks this file's front matter against Claude's skill limits and writes `dist/persona-tech.skill` for upload; `--check` validates only.

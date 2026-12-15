@@ -74,6 +74,17 @@ cd examples && ./selftest.sh        # デモで一通り動かす（レポート
 | `examples/presets/` | 上の 8 種類の仕様の雛形 |
 | `examples/` | 動作確認用の小さなデモ（3 か国語の、はりのたわみ計算。わざと 2 つ欠点を残してある）、仕様、アダプタ、画面の並び、手で確かめた事実、端の人物像、自己テスト |
 
+## Claude にスキルとして登録する
+
+```bash
+python3 scripts/build_skill.py          # SKILL.md を点検し dist/persona-tech.skill を作る
+python3 scripts/build_skill.py --check  # 点検だけ
+```
+
+- **Claude（アプリ）**：`dist/persona-tech.skill` をスキルとして追加します（組織でアップロードが許可されている場合）。同じ名前のスキルは丸ごと置き換わります。
+- **Claude Code**：zip を展開し、`persona-tech/` フォルダを `~/.claude/skills/`（自分用）またはプロジェクトの `.claude/skills/` に置きます。
+- 点検する項目：`name` は英小文字・数字・ハイフンで 64 字以内、`description` は 1,024 字以内で山かっこを含まない。`.git`・`dist`・キャッシュは同梱しません。
+
 ## 限界
 
 - 人物像は実際の利用者の代わりにはなりません。直す前と後で、本当の利用者 3〜5 人に同じ作業をしてもらうのが確かめ方です。

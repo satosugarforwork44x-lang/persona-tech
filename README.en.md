@@ -74,6 +74,17 @@ On your own product:
 | `examples/presets/` | Starter specs for the eight product types |
 | `examples/` | A small trilingual demo (a beam deflection calculator with two deliberate flaws), its spec, adapter, routes, hand-checked facts, edge personas and a self-test |
 
+## Install as a Claude skill
+
+```bash
+python3 scripts/build_skill.py          # checks SKILL.md and writes dist/persona-tech.skill
+python3 scripts/build_skill.py --check  # check only
+```
+
+- **Claude (app)**: add `dist/persona-tech.skill` as a skill, where your organisation allows uploads. A skill with the same name is replaced as a whole.
+- **Claude Code**: unzip it and put the `persona-tech/` folder in `~/.claude/skills/` (personal) or a project's `.claude/skills/`.
+- Checked: `name` in lowercase letters, digits and hyphens, at most 64 characters; `description` at most 1,024 characters, no angle brackets. `.git`, `dist` and caches are left out.
+
 ## Limits
 
 - Personas do not replace real users. Confirm with 3–5 real users doing the same tasks before and after a fix.

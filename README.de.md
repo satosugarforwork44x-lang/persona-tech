@@ -74,6 +74,17 @@ Für das eigene Produkt:
 | `examples/presets/` | Vorlagen für die acht Produkttypen |
 | `examples/` | Eine kleine dreisprachige Demo (ein Rechner für die Durchbiegung eines Kragbalkens mit zwei absichtlichen Schwächen), Spezifikation, Adapter, Bildschirmliste, von Hand geprüfte Fakten, Rand-Personas und ein Selbsttest |
 
+## Als Claude-Skill installieren
+
+```bash
+python3 scripts/build_skill.py          # prüft SKILL.md und schreibt dist/persona-tech.skill
+python3 scripts/build_skill.py --check  # nur prüfen
+```
+
+- **Claude (App)**: `dist/persona-tech.skill` als Skill hinzufügen, sofern Ihre Organisation Uploads erlaubt. Ein Skill gleichen Namens wird vollständig ersetzt.
+- **Claude Code**: entpacken und den Ordner `persona-tech/` nach `~/.claude/skills/` (persönlich) oder in `.claude/skills/` eines Projekts legen.
+- Geprüft wird: `name` aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 64 Zeichen; `description` höchstens 1.024 Zeichen, ohne spitze Klammern. `.git`, `dist` und Caches werden nicht gepackt.
+
 ## Grenzen
 
 - Personas ersetzen keine echten Nutzerinnen und Nutzer. Zur Bestätigung 3–5 echte Personen vor und nach einer Änderung dieselben Aufgaben erledigen lassen.
