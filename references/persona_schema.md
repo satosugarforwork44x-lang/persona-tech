@@ -73,3 +73,5 @@ Expectations name markers; the adapter emits them. A marker means one observable
 | `[formula]` | The equation itself is shown with the result |
 
 Personas exported from persona-builder carry one check per goal (`goals[].check`); each check must be a marker your adapter can emit, or the goal is never tested.
+
+Declare what the adapter can return in a module-level list, `MARKERS = ["[result]", "[error]", ...]`. The run report then lists, under "Expectation markers never returned", every marker named in an expectation that no run returned: outside `MARKERS` it is untestable (a `must` fails every run, a `must_not` passes every run untested); without `MARKERS`, a `must_not` that never appeared is flagged so that someone checks once, with a deliberate bad input, that it can appear.
