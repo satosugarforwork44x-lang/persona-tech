@@ -1,6 +1,6 @@
 ---
 name: persona-tech
-description: Profile a technical site or app first, pick the fitting archetypes from a 188-persona roster (engineers, analysts, testers, UX, IT, governance, students and professors, customers, people who resist or misuse the tool; titles in ja/en/de), and use them to find and rank usability problems from measured facts — CAE and calculation tools, measurement analysis, converters, dashboards, documentation, internal workflows. Use when asked to review a technical tool with personas, find what is hard to use, prepare for critics and comparisons with an old system, or rank UX fixes.
+description: 技術者向けのサイトやアプリを、仕事で使う人の人物像で点検するスキル。製品の特徴を整理し、188種類の人物像（技術者、解析担当、試験担当、UX、IT、統制、学生と教員、顧客、導入に反対する人、悪用する人）から合う人を選び、測った事実をもとに使いにくい点を見つけて順位を付ける。対象はCAE・計算ツール、測定データの解析、変換ツール、ダッシュボード、技術文書、社内の業務ツール。技術ツールのレビュー、使いにくい点の洗い出し、旧システムとの比較や反対意見への備え、改善の優先順位づけを頼まれたときに使う。Review a technical tool with archetypes from a 188-persona roster, find and rank usability problems from measured facts, and prepare for critics and comparisons with an old system.
 ---
 
 # Persona-based review of technical sites and apps
