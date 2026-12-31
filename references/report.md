@@ -8,6 +8,9 @@
 - Top 5–7 issues by score, each with its code.
 - Fixes to do first; which need approval (new features).
 
+### Decisions for you
+- Choices the review made without asking, and what changes if they are wrong. Ask for a yes or no.
+
 ### 0. Who was considered
 - App profile answers, number of archetypes selected of 188, groups left out and why (`SELECTION.md`).
 
@@ -16,6 +19,11 @@
 
 ### 2. Issues (score = sum of weights of affected personas)
 | Code | Issue | Personas | Score | Use | Risk | Evidence |
+
+### 2b. Passed and not checked
+- Passes with what they do not show; codes nobody checked (unknown, not fine).
+- Control run: which fault was used, how many runs noticed it.
+- Predictions against the outcome; spot checks repeated by hand.
 
 ### 3. Fixes (estimates)
 | Fix | Change | Issues | Effort |

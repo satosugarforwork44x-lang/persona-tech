@@ -32,6 +32,15 @@ async def setup(page, persona, base):
     await page.reload()   # hash routes keep in-memory state between personas
 
 
+FAULTS = ["wrong formula"]
+
+
+async def sabotage(page, persona, base, fault):
+    """For run_tasks.py --control: a plausible wrong result (L squared instead of cubed), in this page only."""
+    await page.evaluate("""() => { compute = () => { const v = ['L', 'F', 'E', 'I'].map(k => num(S.v[k]));
+        S.out = { d: v[1] * v[0] ** 2 / (3 * v[2] * 1000 * v[3]) }; S.tab = 'out'; }; }""")
+
+
 async def run(page, persona, base):
     steps, keys = 0, []
     if "find_tool" in persona.get("tasks", []):

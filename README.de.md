@@ -49,8 +49,8 @@ Für das eigene Produkt:
 3. Aufgaben und Erwartungen aus der passendsten Vorlage in `examples/presets/` in `spec.json` ergänzen, dann `python3 scripts/make_personas.py spec.json --edge edge.json -o personas.json`
 4. `python3 scripts/ux_scan.py --base URL --routes-file routes.json --locale ja-JP --locale en-US --locale de-DE --tabs -o scan.json`
 5. `adapter.py` für das eigene Produkt schreiben (`examples/adapter_demo.py` ist das Muster)
-6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md`
-7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json -o SCORE.md`
+6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md` (mit `--control` erneut ausführen: das Produkt wird absichtlich verfälscht, um zu sehen, ob die Erwartungen es bemerken)
+7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json --review review.json -o SCORE.md` (Probleme, Bestandenes, Ungeprüftes, Vorhersagen, Entscheidungen)
 
 ## Inhalt
 
@@ -67,6 +67,7 @@ Für das eigene Produkt:
 | `references/domains.md` | Ausgangspunkte je Produkttyp (CAE, Rechner, Messung, Konverter, Dashboard, Dokumentation, Ablauf, Versuchsplanung) |
 | `references/assumptions.md` | Annahmen und Quellen |
 | `references/pitfalls.md` | Stolpersteine (Sprache des Headless-Browsers, Dezimalkomma, verborgene Reiter, echte Daten in Tests u. a.) |
+| `references/verification.md` | Die Prüfung selbst prüfen: Vorhersagen zuerst, Kontrolllauf, Stichproben, stellvertretend getroffene Entscheidungen |
 | `references/report.md` | Vorlage für Bericht und ToDo |
 | `references/bibliography.md` | Literatur (PDFs aus urheberrechtlichen Gründen nicht enthalten) |
 | `scripts/` | Auswählen, Erzeugen, Messen, Aufgaben, Punktzahl (Python; Auswahl, Erzeugung und Punktzahl nur mit der Standardbibliothek) |

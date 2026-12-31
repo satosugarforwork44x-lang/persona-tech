@@ -1,0 +1,13 @@
+{
+ "predictions": [
+  {"code": "K2", "by": "owner", "why": "example: there is no save button"},
+  {"code": "K8", "by": "reviewer", "why": "example: E and I appear without words"},
+  {"code": "K18", "by": "reviewer", "why": "example: German users type a comma"}
+ ],
+ "decisions": [
+  {"what": "Measured 390 and 1440 px only", "instead_of": "adding 1366 px laptops", "if_wrong": "laptop layout problems (K5, K17) are missed", "confirmed": false}
+ ],
+ "spot_checks": [
+  {"claim": "K3: the export button is disabled without a reason", "how": "open calc, use the example, calculate, look at the button", "seen": "", "agrees": null}
+ ]
+}

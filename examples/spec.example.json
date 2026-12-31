@@ -147,7 +147,7 @@
     {
      "when": [],
      "must": [
-      "[result]"
+      "[result]", "[value-ok]"
      ]
     }
    ]

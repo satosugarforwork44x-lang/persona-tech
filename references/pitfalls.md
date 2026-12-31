@@ -19,3 +19,6 @@
 | Resistance personas as labels | "P167 is like our section head" turns a test fixture into a judgement of a person. | Never map S and T personas to real people; they describe situations (`resistance.md`). |
 | Dismissing critics | Objections from a critic persona are filed as noise. | Treat each objection as a test case; dissent often aims to improve the group (Jetten & Hornsey 2014). |
 | Loose markers pass falsely | Matching a word such as "formula" anywhere in the page body also matches a help link ("Terms and formula") or a source badge ("Published formula"); a goal "the formula is shown with the result" passed in every run although the equation was only on the help page. | Read markers from the result view by selector and test for the fact itself (the equation text). See "Adapter markers" in `persona_schema.md`. |
+| Green checks that cannot fail | "126/126 passed" is taken as proof, but some runs only ask whether a result appears. | Run `run_tasks.py --control`; strengthen every expectation that still passes (`verification.md`). |
+| Unchecked reads as fine | A code missing from the issue list is taken as "no problem". | Report the "Not checked" list of `score.py`. |
+| Prediction added afterwards | Guesses are written once the results are known and all come true. | Write them before measuring, or leave the list empty. |
