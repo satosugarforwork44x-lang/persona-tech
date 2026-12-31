@@ -2,7 +2,7 @@
 
 `scripts/score.py` turns measured data into issues and assigns each issue to the personas it affects. Score of an issue = sum of the weights of affected personas (a persona-weighted priority, after Pruitt & Grudin 2003). Thresholds are **assumptions**; change them in the spec (`score.thresholds`).
 
-A persona is affected when the rule in the last column holds **or** its roster archetype lists the code in `likely_issues`. Scores are split into **use** (people served, reviewers, people to persuade) and **risk** (`guard` personas from group T who would exploit the issue; `references/resistance.md`). In `facts.json`, `"hit": false` records a hand check that found no problem; it removes an automatic finding and lists the code as passed.
+A persona is affected when the rule in the last column holds **or** its roster archetype lists the code in `likely_issues`. Scores are split into **use** (people served, reviewers, people to persuade) and **risk** (`guard` personas from group T who would exploit the issue; `references/resistance.md`). In `facts.json`, `"hit": false` records a hand check that found no problem; it removes an automatic finding and lists the code as passed; `"not_shown"` says what that check leaves open. Codes neither found nor passed are listed as not checked (`verification.md`).
 
 | Code | Issue | Measured by (`ux_scan.py` field) | Default threshold (assumption) | Affects |
 |---|---|---|---|---|

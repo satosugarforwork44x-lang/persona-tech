@@ -49,8 +49,8 @@ cd examples && ./selftest.sh        # デモで一通り動かす（レポート
 3. `examples/presets/` から近い種類の作業と期待を `spec.json` に足し、`python3 scripts/make_personas.py spec.json --edge edge.json -o personas.json`
 4. `python3 scripts/ux_scan.py --base URL --routes-file routes.json --locale ja-JP --locale en-US --locale de-DE --tabs -o scan.json`
 5. 製品に合わせて `adapter.py` を書く（`examples/adapter_demo.py` が見本）
-6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md`
-7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json -o SCORE.md`
+6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md`（`--control` を付けてもう一度回すと、製品をわざと壊し、期待が誤りに気づけるかを確かめられる）
+7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json --review review.json -o SCORE.md`（問題・合格・未確認・予想との差・代わりに決めたこと）
 
 ## 構成
 
@@ -67,6 +67,7 @@ cd examples && ./selftest.sh        # デモで一通り動かす（レポート
 | `references/domains.md` | 製品の種類ごとの出発点（CAE・計算・測定・変換・ダッシュボード・文書・業務フロー・試験計画） |
 | `references/assumptions.md` | 仮定と出典 |
 | `references/pitfalls.md` | つまずきやすい点（ヘッドレスブラウザの言語、小数点のコンマ、隠れたタブ、実データの混入など） |
+| `references/verification.md` | 審査そのものの確かめ方（先に予想を書く、わざと壊す、手で確かめ直す、代わりに決めたことを出す） |
 | `references/report.md` | 報告と ToDo の型 |
 | `references/bibliography.md` | 文献一覧（PDF は著作権のため含めない） |
 | `scripts/` | 人を選ぶ・生成・計測・作業・点数（Python。選ぶ・生成・点数は標準ライブラリのみ） |

@@ -49,8 +49,8 @@ On your own product:
 3. Add tasks and expectations from the closest preset in `examples/presets/` to `spec.json`, then `python3 scripts/make_personas.py spec.json --edge edge.json -o personas.json`
 4. `python3 scripts/ux_scan.py --base URL --routes-file routes.json --locale ja-JP --locale en-US --locale de-DE --tabs -o scan.json`
 5. Write `adapter.py` for your product (`examples/adapter_demo.py` is the model)
-6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md`
-7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json -o SCORE.md`
+6. `python3 scripts/run_tasks.py personas.json adapter.py --base URL --json runs.json -o RUN.md` (run it again with `--control` to break the product on purpose and see whether the expectations notice)
+7. `python3 scripts/score.py personas.json scan.json --facts facts.json --runs runs.json --review review.json -o SCORE.md` (issues, passes, not checked, predictions, decisions)
 
 ## Contents
 
@@ -67,6 +67,7 @@ On your own product:
 | `references/domains.md` | Starting points per product type (CAE, calculator, measurement, converter, dashboard, docs, workflow, lab planning) |
 | `references/assumptions.md` | Assumptions and sources |
 | `references/pitfalls.md` | Pitfalls (headless browser locale, decimal comma, hidden tabs, real data in tests, and more) |
+| `references/verification.md` | Checking the review itself: predictions first, control run, spot checks, decisions made for the owner |
 | `references/report.md` | Report and ToDo template |
 | `references/bibliography.md` | Bibliography (PDFs not included, copyright) |
 | `scripts/` | Select, generate, measure, run tasks, score (Python; selection, generation and scoring use the standard library only) |

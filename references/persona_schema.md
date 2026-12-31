@@ -59,7 +59,7 @@ The generator samples the middle. Add these by hand when they apply:
 
 ## Expectations
 
-Write expectations as checks a script can run: text or keys that must appear, text that must not appear, a result reachable within N steps or T seconds, no page error, no horizontal overflow. Name the source or rule of each expectation. When a check fails, decide whether the product or the expectation is wrong, and record the decision.
+Write expectations as checks a script can run: text or keys that must appear, text that must not appear, a result reachable within N steps or T seconds, no page error, no horizontal overflow. Name the source or rule of each expectation. Ask for the correct value, not only for a result, and prove it with a control run (`verification.md`). When a check fails, decide whether the product or the expectation is wrong, and record the decision.
 
 ## Adapter markers
 

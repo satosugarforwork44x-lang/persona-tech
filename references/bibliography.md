@@ -58,6 +58,11 @@ Used as analogies; see `resistance.md` for what each source shows and what is bo
 
 Supplied with this set but not used for personas: listed at the end of `resistance.md`.
 
+## Verification and judgement
+
+- Osmani, A. (2026). *Critical thinking when agents do the work*. — delegating versus surrendering judgement; predictions first, evidence before summaries, listing an agent's decisions (used in `verification.md`). Read as text supplied by the owner; practitioner essay, not a study.
+- Shaw, S., & Nave, G. *Thinking – Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender*. — origin of the term "cognitive surrender"; *not in the attached sources*.
+
 ## Supplied but not used
 
 - Crowl & Louvar, *Chemical Process Safety* (not about personas).

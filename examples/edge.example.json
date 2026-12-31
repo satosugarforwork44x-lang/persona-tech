@@ -10,5 +10,5 @@
  {"id": "E003", "kind": "task", "role": "edge", "title": {"en": "Keyboard-only accessibility reviewer", "ja": "キーボードだけのアクセシビリティ担当", "de": "Barrierefreiheitsprüfer nur mit Tastatur"},
   "weight": 2, "expertise": "intermediate", "tool_familiarity": 0, "stage": [], "motive": "affiliation", "has_data": false, "ux_role": true,
   "context": {"lang": "en", "l2": false, "translate": false, "device": "desktop", "width": 1440, "input": "keyboard", "patience_s": 300},
-  "tasks": ["find_tool", "load_example", "compute"], "expect": {"must": ["[result]"], "max_steps": 8}}
+  "tasks": ["find_tool", "load_example", "compute"], "expect": {"must": ["[result]", "[value-ok]"], "max_steps": 8}}
 ]
