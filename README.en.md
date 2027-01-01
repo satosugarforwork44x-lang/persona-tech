@@ -6,6 +6,14 @@ A skill for building source-grounded personas of engineers (design, analysis, te
 
 It follows the same shape as its sister skill [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) (general users), adapted to technical tools. [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz), which reviews business cases, draws on these archetypes for its technical panel.
 
+## What you get
+
+- **Many viewpoints**: from 188 archetypes, only those who fit the product are chosen. Bundled examples: 51 for a tool used only by designers, 95 for a university lab, 99 for a calculator, 133 for a customer SaaS
+- **Fewer tokens**: screen facts are counted by a script and only the result is read. Well-known public web app 2048: 61,277 characters of source, 1,515 characters of scan (about 2.5%)
+- **Repeatable**: selection follows fixed rules, so the same answers choose the same people (checked twice for all 4 bundled profiles). The screen scan matched on both runs
+
+How this was measured: [docs/EFFECTS.md](docs/EFFECTS.md) (measured 2027-01-01)
+
 ## What it does
 
 | Step | Content |
@@ -56,6 +64,7 @@ On your own product:
 
 | Path | Content |
 |---|---|
+| `docs/EFFECTS.md` | How the effects were measured, and the results |
 | `SKILL.md` | Procedure and rules |
 | `references/persona_schema.md` | Persona fields (role, persona and measured-data layers); edge personas to write by hand |
 | `references/app_profile.md` | App-profile questions (Japanese, English, German) and the rules that pick archetypes |

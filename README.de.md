@@ -6,6 +6,14 @@ Ein Skill, mit dem man quellenbasierte Personas von Ingenieurinnen und Ingenieur
 
 Er hat dieselbe Form wie der Schwester-Skill [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) (allgemeine Nutzerinnen und Nutzer), angepasst an technische Werkzeuge. [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz), der Business Cases prüft, nutzt diese Archetypen für sein technisches Gremium.
 
+## Was es bringt
+
+- **Viele Blickwinkel**: Aus 188 Vorlagen werden nur passende Personen gewählt. Beispiele: 51 für ein Werkzeug nur für Konstrukteure, 95 für ein Hochschullabor, 99 für ein Rechenwerkzeug, 133 für ein Kunden-SaaS
+- **Weniger Tokens**: Bildschirmfakten zählt ein Skript, gelesen wird nur das Ergebnis. Bekannte Web-App 2048: 61.277 Zeichen Quelltext, 1.515 Zeichen Messung (etwa 2,5 %)
+- **Wiederholbar**: Die Auswahl folgt festen Regeln, gleiche Antworten ergeben gleiche Personen (für alle 4 Beispielprofile zweimal geprüft). Auch die Messung stimmte überein
+
+Wie gemessen wurde: [docs/EFFECTS.md](docs/EFFECTS.md) (gemessen am 2027-01-01)
+
 ## Was er macht
 
 | Schritt | Inhalt |
@@ -56,6 +64,7 @@ Für das eigene Produkt:
 
 | Pfad | Inhalt |
 |---|---|
+| `docs/EFFECTS.md` | Wie die Wirkung gemessen wurde, und die Ergebnisse |
 | `SKILL.md` | Vorgehen und Regeln |
 | `references/persona_schema.md` | Felder einer Persona (Ebenen Rolle, Persona, Messdaten); von Hand zu schreibende Rand-Personas |
 | `references/app_profile.md` | Fragen zum App-Profil (Japanisch, Englisch, Deutsch) und die Regeln, nach denen Personas ausgewählt werden |
